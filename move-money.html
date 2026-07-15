@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Ouachita Financial transfers, bill payments, and card payments."
+  >
+
+  <title>Move Money | Ouachita Financial</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+  <div class="app-shell dashboard-shell">
+
+    <main class="move-money-page">
+
+      <!-- Page header -->
+      <header class="page-header">
+        <div class="page-header__top">
+          <a
+            class="page-header__back"
+            href="home.html"
+            aria-label="Return to home"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </a>
+
+          <div class="page-header__title">
+            <p>Ouachita Financial</p>
+            <h1>Move Money</h1>
+          </div>
+
+          <button
+            class="icon-button page-header__action"
+            id="move-money-help-button"
+            type="button"
+            aria-label="Open payment help"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9a2.7 2.7 0 1 1 4.3 2.2c-1 .7-1.8 1.2-1.8 2.8"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="move-money-content">
+
+        <!-- Service selector -->
+        <section
+          class="money-service-section"
+          aria-labelledby="money-service-heading"
+        >
+          <div class="section-heading">
+            <h2 id="money-service-heading">
+              Choose a service
+            </h2>
+          </div>
+
+          <div
+            class="money-service-tabs"
+            role="tablist"
+            aria-label="Money movement services"
+          >
+            <button
+              class="money-service-tab money-service-tab--active"
+              id="transfer-service-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="transfer-service-panel"
+              data-money-service="transfer"
+            >
+              <span
+                class="money-service-tab__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="23"
+                  height="23"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h12"></path>
+                  <path d="m15 3 4 4-4 4"></path>
+                  <path d="M17 17H5"></path>
+                  <path d="m9 13-4 4 4 4"></path>
+                </svg>
+              </span>
+
+              <span>Transfer</span>
+            </button>
+
+            <button
+              class="money-service-tab"
+              id="bills-service-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="bills-service-panel"
+              tabindex="-1"
+              data-money-service="bills"
+            >
+              <span
+                class="money-service-tab__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="23"
+                  height="23"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M9 8h6"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h3"></path>
+                </svg>
+              </span>
+
+              <span>Pay Bills</span>
+            </button>
+
+            <button
+              class="money-service-tab"
+              id="card-payment-service-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-payment-service-panel"
+              tabindex="-1"
+              data-money-service="card-payment"
+            >
+              <span
+                class="money-service-tab__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="23"
+                  height="23"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M7 15h3"></path>
+                </svg>
+              </span>
+
+              <span>Pay Card</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Transfer panel -->
+        <section
+          class="money-service-panel"
+          id="transfer-service-panel"
+          role="tabpanel"
+          aria-labelledby="transfer-service-tab"
+          data-money-service-panel="transfer"
+        >
+          <div class="money-form-heading">
+            <p class="money-form-heading__eyebrow">
+              Internal transfer
+            </p>
+
+            <h2>Transfer between accounts</h2>
+
+            <p>
+              Move funds securely between your eligible Ouachita accounts.
+            </p>
+          </div>
+
+          <form
+            class="money-form"
+            id="transfer-form"
+            novalidate
+          >
+            <!-- From account -->
+            <div class="form-group">
+              <label for="transfer-from">
+                From account
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="transfer-from"
+                  name="fromAccount"
+                  required
+                >
+                  <option value="">
+                    Select an account
+                  </option>
+
+                  <option
+                    value="checking"
+                    data-account-name="LifeGreen Checking"
+                    data-account-balance="2846.27"
+                  >
+                    LifeGreen Checking •••• 4821 — $2,846.27
+                  </option>
+
+                  <option
+                    value="savings"
+                    data-account-name="Reserve Savings"
+                    data-account-balance="4120.00"
+                  >
+                    Reserve Savings •••• 1753 — $4,120.00
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Swap button -->
+            <button
+              class="account-swap-button"
+              id="account-swap-button"
+              type="button"
+              aria-label="Swap transfer accounts"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7h12"></path>
+                <path d="m15 3 4 4-4 4"></path>
+                <path d="M17 17H5"></path>
+                <path d="m9 13-4 4 4 4"></path>
+              </svg>
+            </button>
+
+            <!-- To account -->
+            <div class="form-group">
+              <label for="transfer-to">
+                To account
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="transfer-to"
+                  name="toAccount"
+                  required
+                >
+                  <option value="">
+                    Select an account
+                  </option>
+
+                  <option
+                    value="checking"
+                    data-account-name="LifeGreen Checking"
+                  >
+                    LifeGreen Checking •••• 4821
+                  </option>
+
+                  <option
+                    value="savings"
+                    data-account-name="Reserve Savings"
+                  >
+                    Reserve Savings •••• 1753
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label for="transfer-amount">
+                Amount
+              </label>
+
+              <div class="currency-input">
+                <span aria-hidden="true">$</span>
+
+                <input
+                  id="transfer-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+
+              <p
+                class="form-helper-text"
+                id="available-balance-message"
+              >
+                Select a source account to view the available balance.
+              </p>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+              <label for="transfer-date">
+                Transfer date
+              </label>
+
+              <input
+                class="standard-input"
+                id="transfer-date"
+                name="transferDate"
+                type="date"
+                required
+              >
+            </div>
+
+            <!-- Frequency -->
+            <div class="form-group">
+              <label for="transfer-frequency">
+                Frequency
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="transfer-frequency"
+                  name="frequency"
+                >
+                  <option value="once">
+                    One time
+                  </option>
+
+                  <option value="weekly">
+                    Every week
+                  </option>
+
+                  <option value="biweekly">
+                    Every two weeks
+                  </option>
+
+                  <option value="monthly">
+                    Every month
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Memo -->
+            <div class="form-group">
+              <label for="transfer-memo">
+                Memo
+                <span class="optional-label">
+                  Optional
+                </span>
+              </label>
+
+              <input
+                class="standard-input"
+                id="transfer-memo"
+                name="memo"
+                type="text"
+                maxlength="40"
+                placeholder="Add a note"
+              >
+            </div>
+
+            <div
+              class="form-message form-message--error"
+              id="transfer-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <button
+              class="button button--primary money-submit-button"
+              type="submit"
+            >
+              Review Transfer
+            </button>
+          </form>
+        </section>
+
+        <!-- Bill pay panel -->
+        <section
+          class="money-service-panel"
+          id="bills-service-panel"
+          role="tabpanel"
+          aria-labelledby="bills-service-tab"
+          data-money-service-panel="bills"
+          hidden
+        >
+          <div class="money-form-heading">
+            <p class="money-form-heading__eyebrow">
+              Bill pay
+            </p>
+
+            <h2>Pay a bill</h2>
+
+            <p>
+              Choose a payee, account, amount, and delivery date.
+            </p>
+          </div>
+
+          <form
+            class="money-form"
+            id="bill-payment-form"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="bill-payee">
+                Payee
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="bill-payee"
+                  name="payee"
+                  required
+                >
+                  <option value="">
+                    Select a payee
+                  </option>
+
+                  <option value="entergy">
+                    Entergy Utility
+                  </option>
+
+                  <option value="wireless">
+                    Arkansas Wireless
+                  </option>
+
+                  <option value="insurance">
+                    Delta Auto Insurance
+                  </option>
+
+                  <option value="internet">
+                    Ozark Fiber Internet
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <button
+              class="add-payee-button"
+              id="add-payee-button"
+              type="button"
+            >
+              <span aria-hidden="true">+</span>
+              Add a new payee
+            </button>
+
+            <div class="form-group">
+              <label for="bill-from-account">
+                Pay from
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="bill-from-account"
+                  name="fromAccount"
+                  required
+                >
+                  <option value="">
+                    Select an account
+                  </option>
+
+                  <option value="checking">
+                    LifeGreen Checking •••• 4821 — $2,846.27
+                  </option>
+
+                  <option value="savings">
+                    Reserve Savings •••• 1753 — $4,120.00
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bill-amount">
+                Amount
+              </label>
+
+              <div class="currency-input">
+                <span aria-hidden="true">$</span>
+
+                <input
+                  id="bill-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bill-delivery-date">
+                Deliver by
+              </label>
+
+              <input
+                class="standard-input"
+                id="bill-delivery-date"
+                name="deliveryDate"
+                type="date"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="bill-frequency">
+                Frequency
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="bill-frequency"
+                  name="frequency"
+                >
+                  <option value="once">
+                    One time
+                  </option>
+
+                  <option value="monthly">
+                    Every month
+                  </option>
+
+                  <option value="autopay">
+                    Automatic payment
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="form-message form-message--error"
+              id="bill-payment-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <button
+              class="button button--primary money-submit-button"
+              type="submit"
+            >
+              Review Payment
+            </button>
+          </form>
+        </section>
+
+        <!-- Credit-card payment panel -->
+        <section
+          class="money-service-panel"
+          id="card-payment-service-panel"
+          role="tabpanel"
+          aria-labelledby="card-payment-service-tab"
+          data-money-service-panel="card-payment"
+          hidden
+        >
+          <article class="card-payment-summary">
+            <div class="card-payment-summary__top">
+              <div>
+                <p>Cash Rewards Visa</p>
+                <h2>Card ending in 9931</h2>
+              </div>
+
+              <span>VISA</span>
+            </div>
+
+            <div class="card-payment-summary__balance">
+              <span>Current balance</span>
+              <strong data-card-current-balance>
+                 $1,495.92
+              </strong>
+            </div>
+
+            <div class="card-payment-summary__details">
+              <div>
+                <span>Minimum due</span>
+                <strong data-card-minimum-payment>
+                    $45.00
+                </strong>
+              </div>
+
+              <div>
+                <span>Due date</span>
+                <strong>August 16</strong>
+              </div>
+            </div>
+          </article>
+
+          <form
+            class="money-form card-payment-form"
+            id="card-payment-form"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="card-payment-from">
+                Pay from
+              </label>
+
+              <div class="select-wrapper">
+                <select
+                  id="card-payment-from"
+                  name="fromAccount"
+                  required
+                >
+                  <option value="">
+                    Select an account
+                  </option>
+
+                  <option value="checking">
+                    LifeGreen Checking •••• 4821
+                  </option>
+
+                  <option value="savings">
+                    Reserve Savings •••• 1753
+                  </option>
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <fieldset class="payment-amount-options">
+              <legend>Payment amount</legend>
+
+              <label>
+                <input
+                  type="radio"
+                  name="cardPaymentAmount"
+                  value="minimum"
+                  checked
+                >
+
+                <span>
+                  <strong>Minimum payment</strong>
+                  <small data-card-minimum-payment>
+                    $45.00
+                  </small>
+                </span>
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="cardPaymentAmount"
+                  value="statement"
+                >
+
+                <span>
+                  <strong>Statement balance</strong>
+                  <small data-card-statement-balance>
+                    $1,212.48
+                  </small>
+                </span>
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="cardPaymentAmount"
+                  value="current"
+                >
+
+                <span>
+                  <strong>Current balance</strong>
+                  <small data-card-current-balance>
+                    $1,495.92
+                  </small>
+                </span>
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="cardPaymentAmount"
+                  value="custom"
+                >
+
+                <span>
+                  <strong>Other amount</strong>
+                  <small>Enter a custom payment</small>
+                </span>
+              </label>
+            </fieldset>
+
+            <div
+              class="form-group custom-card-payment"
+              id="custom-card-payment-group"
+              hidden
+            >
+              <label for="custom-card-payment-amount">
+                Custom amount
+              </label>
+
+              <div class="currency-input">
+                <span aria-hidden="true">$</span>
+
+                <input
+                  id="custom-card-payment-amount"
+                  name="customAmount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="0.00"
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="card-payment-date">
+                Payment date
+              </label>
+
+              <input
+                class="standard-input"
+                id="card-payment-date"
+                name="paymentDate"
+                type="date"
+                required
+              >
+            </div>
+
+            <div
+              class="form-message form-message--error"
+              id="card-payment-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <button
+              class="button button--primary money-submit-button"
+              type="submit"
+            >
+              Review Card Payment
+            </button>
+          </form>
+        </section>
+
+        <!-- Scheduled activity -->
+        <section
+          class="scheduled-payments-section"
+          aria-labelledby="scheduled-payments-heading"
+        >
+          <div class="section-heading">
+            <h2 id="scheduled-payments-heading">
+              Scheduled activity
+            </h2>
+
+            <button
+              class="section-link"
+              id="view-scheduled-button"
+              type="button"
+            >
+              View all
+            </button>
+          </div>
+
+          <div class="scheduled-payment-list">
+            <article class="scheduled-payment-card">
+              <span
+                class="scheduled-payment-card__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M4 10h16"></path>
+                </svg>
+              </span>
+
+              <div class="scheduled-payment-card__details">
+                <h3>Entergy Utility</h3>
+                <p>From LifeGreen Checking</p>
+                <time datetime="2026-08-02">
+                  August 2
+                </time>
+              </div>
+
+              <strong>$118.43</strong>
+            </article>
+
+            <article class="scheduled-payment-card">
+              <span
+                class="scheduled-payment-card__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                </svg>
+              </span>
+
+              <div class="scheduled-payment-card__details">
+                <h3>Cash Rewards Visa</h3>
+                <p>Minimum payment</p>
+                <time datetime="2026-08-14">
+                  August 14
+                </time>
+              </div>
+
+              <strong>$45.00</strong>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Review modal -->
+      <section
+        class="payment-review-modal"
+        id="payment-review-modal"
+        aria-labelledby="payment-review-title"
+        aria-hidden="true"
+      >
+        <div class="payment-review-modal__backdrop"></div>
+
+        <div
+          class="payment-review-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="payment-review-modal__handle"></div>
+
+          <div class="payment-review-modal__header">
+            <div>
+              <p>Review and confirm</p>
+              <h2 id="payment-review-title">
+                Transfer details
+              </h2>
+            </div>
+
+            <button
+              class="panel-close-button"
+              id="payment-review-close"
+              type="button"
+              aria-label="Close payment review"
+            >
+              ×
+            </button>
+          </div>
+
+          <div
+            class="payment-review-modal__summary"
+            id="payment-review-summary"
+          ></div>
+
+          <div
+            class="form-message form-message--error"
+            id="payment-confirmation-error"
+            role="alert"
+            hidden
+          >
+            The transaction could not be completed.
+          </div>
+
+          <div class="payment-review-modal__actions">
+            <button
+              class="button button--secondary"
+              id="payment-edit-button"
+              type="button"
+            >
+              Edit
+            </button>
+
+            <button
+              class="button button--primary"
+              id="payment-confirm-button"
+              type="button"
+            >
+              Confirm
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Success receipt -->
+      <section
+        class="payment-receipt-modal"
+        id="payment-receipt-modal"
+        aria-labelledby="payment-receipt-title"
+        aria-hidden="true"
+      >
+        <div class="payment-receipt-modal__backdrop"></div>
+
+        <div
+          class="payment-receipt-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            class="payment-receipt-modal__icon"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="34"
+              height="34"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m8 12 3 3 5-6"></path>
+            </svg>
+          </div>
+
+          <p class="payment-receipt-modal__eyebrow">
+            Confirmation
+          </p>
+
+          <h2 id="payment-receipt-title">
+            Payment scheduled
+          </h2>
+
+          <p
+            class="payment-receipt-modal__message"
+            id="payment-receipt-message"
+          >
+            Your transaction has been scheduled.
+          </p>
+
+          <dl
+            class="payment-receipt-details"
+            id="payment-receipt-details"
+          ></dl>
+
+          <button
+            class="button button--primary"
+            id="payment-receipt-done"
+            type="button"
+          >
+            Done
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom navigation -->
+      <nav
+        class="bottom-navigation"
+        aria-label="Primary navigation"
+      >
+        <a
+          class="bottom-navigation__item"
+          href="home.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v10h14V10"></path>
+            <path d="M9 20v-6h6v6"></path>
+          </svg>
+
+          <span>Home</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="accounts.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 10h18"></path>
+          </svg>
+
+          <span>Accounts</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item bottom-navigation__item--active"
+          href="move-money.html"
+          aria-current="page"
+        >
+          <span class="bottom-navigation__primary-icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h12"></path>
+              <path d="m15 3 4 4-4 4"></path>
+              <path d="M17 17H5"></path>
+              <path d="m9 13-4 4 4 4"></path>
+            </svg>
+          </span>
+
+          <span>Move Money</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="deposit.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M7 9h5"></path>
+            <path d="M7 13h3"></path>
+            <circle cx="17" cy="13" r="2"></circle>
+          </svg>
+
+          <span>Deposit</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="more.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="5" cy="12" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="19" cy="12" r="1"></circle>
+          </svg>
+
+          <span>More</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+<script src="bank-data.js"></script>
+<script src="move-money.js"></script>
+</body>
+</html>

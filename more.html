@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Ouachita Financial profile, card controls, alerts, support, and security."
+  >
+
+  <title>More | Ouachita Financial</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+  <div class="app-shell dashboard-shell">
+
+    <main class="more-page">
+
+      <!-- Page header -->
+      <header class="page-header">
+        <div class="page-header__top">
+          <a
+            class="page-header__back"
+            href="home.html"
+            aria-label="Return to home"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </a>
+
+          <div class="page-header__title">
+            <p>Ouachita Financial</p>
+            <h1>More</h1>
+          </div>
+
+          <button
+            class="icon-button page-header__action"
+            id="more-help-button"
+            type="button"
+            aria-label="Open help"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9a2.7 2.7 0 1 1 4.3 2.2c-1 .7-1.8 1.2-1.8 2.8"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="more-content">
+
+        <!-- Profile summary -->
+        <section
+          class="profile-summary-card"
+          aria-labelledby="profile-summary-heading"
+        >
+          <div
+            class="profile-summary-card__avatar"
+            aria-hidden="true"
+          >
+            DT
+          </div>
+
+          <div class="profile-summary-card__identity">
+            <p>Primary account holder</p>
+
+            <h2 id="profile-summary-heading">
+              Darran Thompson
+            </h2>
+
+            <span>Customer since 2021</span>
+          </div>
+
+          <button
+            class="profile-summary-card__button"
+            id="edit-profile-button"
+            type="button"
+            aria-label="Edit profile"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+            </svg>
+          </button>
+        </section>
+
+        <!-- Card controls -->
+        <section
+          class="more-section"
+          aria-labelledby="card-controls-heading"
+        >
+          <div class="section-heading">
+            <h2 id="card-controls-heading">
+              Card controls
+            </h2>
+
+            <button
+              class="section-link"
+              id="manage-cards-button"
+              type="button"
+            >
+              Manage
+            </button>
+          </div>
+
+          <article class="debit-card-preview">
+            <div class="debit-card-preview__top">
+              <div>
+                <p>Ouachita Financial</p>
+                <span>Debit</span>
+              </div>
+
+              <strong>VISA</strong>
+            </div>
+
+            <div class="debit-card-preview__chip" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <p class="debit-card-preview__number">
+              •••• •••• •••• 4821
+            </p>
+
+            <div class="debit-card-preview__bottom">
+              <div>
+                <span>Cardholder</span>
+                <strong>DARRAN THOMPSON</strong>
+              </div>
+
+              <div>
+                <span>Expires</span>
+                <strong>08/29</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="card-control-grid">
+            <button
+              class="card-control-button"
+              id="lock-card-button"
+              type="button"
+              aria-pressed="false"
+            >
+              <span
+                class="card-control-button__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                </svg>
+              </span>
+
+              <strong>Lock card</strong>
+              <small>Temporarily disable purchases</small>
+            </button>
+
+            <button
+              class="card-control-button"
+              id="replace-card-button"
+              type="button"
+            >
+              <span
+                class="card-control-button__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M16 15h2"></path>
+                </svg>
+              </span>
+
+              <strong>Replace card</strong>
+              <small>Damaged, lost, or stolen</small>
+            </button>
+
+            <button
+              class="card-control-button"
+              id="travel-notice-button"
+              type="button"
+            >
+              <span
+                class="card-control-button__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 11h18"></path>
+                  <path d="m13 3 8 8-8 8"></path>
+                  <path d="M3 5h7"></path>
+                  <path d="M3 17h7"></path>
+                </svg>
+              </span>
+
+              <strong>Travel notice</strong>
+              <small>Add upcoming travel plans</small>
+            </button>
+
+            <button
+              class="card-control-button"
+              id="wallet-button"
+              type="button"
+            >
+              <span
+                class="card-control-button__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 6h14a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2Z"></path>
+                  <path d="M4 8V6a2 2 0 0 1 2-2h11"></path>
+                  <path d="M16 12h4"></path>
+                </svg>
+              </span>
+
+              <strong>Digital wallet</strong>
+              <small>Manage mobile wallet access</small>
+            </button>
+          </div>
+        </section>
+
+        <!-- Security and preferences -->
+        <section
+          class="more-section"
+          aria-labelledby="security-heading"
+        >
+          <div class="section-heading">
+            <h2 id="security-heading">
+              Security and preferences
+            </h2>
+          </div>
+
+          <div class="settings-list">
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="security"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3 5 6v5c0 4.7 2.8 8.3 7 10 4.2-1.7 7-5.3 7-10V6l-7-3Z"></path>
+                  <path d="m9 12 2 2 4-5"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Security center</strong>
+                <small>Password, devices, and sign-in activity</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="alerts"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                  <path d="M10 21h4"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Alerts and notifications</strong>
+                <small>Balances, deposits, cards, and payments</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="biometrics"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 3a8 8 0 0 0-8 8"></path>
+                  <path d="M20 11a8 8 0 0 0-14.5-4.7"></path>
+                  <path d="M7 12a5 5 0 0 1 10 0"></path>
+                  <path d="M9.5 12a2.5 2.5 0 0 1 5 0c0 4-1 6.5-2.5 9"></path>
+                  <path d="M6 15c.4 3 1.4 5.2 3 6.5"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Biometric sign-in</strong>
+                <small>Face ID and fingerprint access</small>
+              </span>
+
+              <span class="settings-toggle">
+                <input
+                  id="biometric-toggle"
+                  type="checkbox"
+                  checked
+                  aria-label="Enable biometric sign-in"
+                >
+
+                <span aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="paperless"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 2h9l4 4v16H6Z"></path>
+                  <path d="M14 2v5h5"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h6"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Paperless statements</strong>
+                <small>Electronic documents and notices</small>
+              </span>
+
+              <span class="settings-toggle">
+                <input
+                  id="paperless-toggle"
+                  type="checkbox"
+                  checked
+                  aria-label="Enable paperless statements"
+                >
+
+                <span aria-hidden="true"></span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Banking services -->
+        <section
+          class="more-section"
+          aria-labelledby="services-heading"
+        >
+          <div class="section-heading">
+            <h2 id="services-heading">
+              Banking services
+            </h2>
+          </div>
+
+          <div class="settings-list">
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="documents"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 2h9l4 4v16H6Z"></path>
+                  <path d="M14 2v5h5"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h6"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Statements and documents</strong>
+                <small>Statements, notices, and tax forms</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="locations"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Branch and ATM locations</strong>
+                <small>Find nearby banking services</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="appointments"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M4 10h16"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Schedule an appointment</strong>
+                <small>Meet with a financial specialist</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="support"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 13a8 8 0 0 1 16 0"></path>
+                  <path d="M4 13v5a2 2 0 0 0 2 2h2v-7H4Z"></path>
+                  <path d="M20 13v5a2 2 0 0 1-2 2h-2v-7h4Z"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Contact and support</strong>
+                <small>Messages, phone support, and FAQs</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Financial tools -->
+        <section
+          class="more-section"
+          aria-labelledby="tools-heading"
+        >
+          <div class="section-heading">
+            <h2 id="tools-heading">
+              Financial tools
+            </h2>
+          </div>
+
+          <div class="financial-tools-grid">
+            <button
+              class="financial-tool-card"
+              type="button"
+              data-settings-action="budget"
+            >
+              <span aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 19V9"></path>
+                  <path d="M10 19V5"></path>
+                  <path d="M16 19v-7"></path>
+                  <path d="M22 19V3"></path>
+                </svg>
+              </span>
+
+              <strong>Budget</strong>
+              <small>Plan monthly spending</small>
+            </button>
+
+            <button
+              class="financial-tool-card"
+              type="button"
+              data-settings-action="savings-goals"
+            >
+              <span aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1"></circle>
+                </svg>
+              </span>
+
+              <strong>Savings goals</strong>
+              <small>Track progress over time</small>
+            </button>
+
+            <button
+              class="financial-tool-card"
+              type="button"
+              data-settings-action="credit-score"
+            >
+              <span aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 18a8 8 0 0 1 16 0"></path>
+                  <path d="m12 14 4-5"></path>
+                  <path d="M7 18h10"></path>
+                </svg>
+              </span>
+
+              <strong>Credit score</strong>
+              <small>View monthly updates</small>
+            </button>
+
+            <button
+              class="financial-tool-card"
+              type="button"
+              data-settings-action="insights"
+            >
+              <span aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19V9"></path>
+                  <path d="M10 19V4"></path>
+                  <path d="M15 19v-6"></path>
+                  <path d="M20 19V7"></path>
+                </svg>
+              </span>
+
+              <strong>Insights</strong>
+              <small>Review spending trends</small>
+            </button>
+          </div>
+        </section>
+
+        <!-- Account and legal -->
+        <section
+          class="more-section"
+          aria-labelledby="account-settings-heading"
+        >
+          <div class="section-heading">
+            <h2 id="account-settings-heading">
+              Account
+            </h2>
+          </div>
+
+          <div class="settings-list">
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="personal-info"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Personal information</strong>
+                <small>Contact details and mailing address</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+
+            <button
+              class="settings-row"
+              type="button"
+              data-settings-action="privacy"
+            >
+              <span
+                class="settings-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                </svg>
+              </span>
+
+              <span class="settings-row__content">
+                <strong>Privacy and legal</strong>
+                <small>Terms, disclosures, and privacy notices</small>
+              </span>
+
+              <span
+                class="settings-row__arrow"
+                aria-hidden="true"
+              >
+                ›
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sign out -->
+        <button
+          class="sign-out-button"
+          id="sign-out-button"
+          type="button"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+            <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"></path>
+          </svg>
+
+          Sign Out
+        </button>
+
+        <footer class="more-footer">
+          <p>Ouachita Financial Mobile Banking</p>
+
+          <div>
+            <span>Member FDIC</span>
+            <span aria-hidden="true">•</span>
+            <span>Equal Housing Lender</span>
+          </div>
+
+          <small>Version 1.0.0</small>
+        </footer>
+      </div>
+
+      <!-- Options modal -->
+      <section
+        class="settings-modal"
+        id="settings-modal"
+        aria-labelledby="settings-modal-title"
+        aria-hidden="true"
+      >
+        <div class="settings-modal__backdrop"></div>
+
+        <div
+          class="settings-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="settings-modal__handle"></div>
+
+          <div class="settings-modal__header">
+            <div>
+              <p>Ouachita Financial</p>
+
+              <h2 id="settings-modal-title">
+                Account settings
+              </h2>
+            </div>
+
+            <button
+              class="panel-close-button"
+              id="settings-modal-close"
+              type="button"
+              aria-label="Close settings"
+            >
+              ×
+            </button>
+          </div>
+
+          <div
+            class="settings-modal__content"
+            id="settings-modal-content"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Sign-out confirmation -->
+      <section
+        class="sign-out-modal"
+        id="sign-out-modal"
+        aria-labelledby="sign-out-modal-title"
+        aria-hidden="true"
+      >
+        <div class="sign-out-modal__backdrop"></div>
+
+        <div
+          class="sign-out-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            class="sign-out-modal__icon"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="30"
+              height="30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"></path>
+            </svg>
+          </div>
+
+          <h2 id="sign-out-modal-title">
+            Sign out?
+          </h2>
+
+          <p>
+            You’ll need to sign in again to access your accounts.
+          </p>
+
+          <div class="sign-out-modal__actions">
+            <button
+              class="button button--secondary"
+              id="cancel-sign-out-button"
+              type="button"
+            >
+              Cancel
+            </button>
+
+            <button
+              class="button sign-out-confirm-button"
+              id="confirm-sign-out-button"
+              type="button"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom navigation -->
+      <nav
+        class="bottom-navigation"
+        aria-label="Primary navigation"
+      >
+        <a
+          class="bottom-navigation__item"
+          href="home.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v10h14V10"></path>
+            <path d="M9 20v-6h6v6"></path>
+          </svg>
+
+          <span>Home</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="accounts.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 10h18"></path>
+          </svg>
+
+          <span>Accounts</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="move-money.html"
+        >
+          <span class="bottom-navigation__primary-icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h12"></path>
+              <path d="m15 3 4 4-4 4"></path>
+              <path d="M17 17H5"></path>
+              <path d="m9 13-4 4 4 4"></path>
+            </svg>
+          </span>
+
+          <span>Move Money</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="deposit.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M7 9h5"></path>
+            <path d="M7 13h3"></path>
+            <circle cx="17" cy="13" r="2"></circle>
+          </svg>
+
+          <span>Deposit</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item bottom-navigation__item--active"
+          href="more.html"
+          aria-current="page"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="5" cy="12" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="19" cy="12" r="1"></circle>
+          </svg>
+
+          <span>More</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+<script src="bank-data.js"></script>
+<script src="more.js"></script>
+</body>
+</html>

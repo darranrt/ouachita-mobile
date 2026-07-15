@@ -1,0 +1,5533 @@
+/* =========================================================
+   OUACHITA FINANCIAL
+   Login Page Styles
+   ========================================================= */
+
+/* -----------------------------
+   1. Root Variables
+----------------------------- */
+
+:root {
+  --color-primary: #173f35;
+  --color-primary-dark: #0f2d26;
+  --color-primary-light: #2a5d50;
+
+  --color-gold: #c4a464;
+  --color-gold-light: #ddc997;
+
+  --color-background: #f4f1e9;
+  --color-surface: #ffffff;
+  --color-surface-soft: #faf8f2;
+
+  --color-text: #19231f;
+  --color-text-muted: #68736e;
+  --color-border: #d9dfdc;
+  --color-border-light: #e7ebe9;
+
+  --color-error: #a93636;
+  --color-error-background: #fff1f1;
+
+  --shadow-card:
+    0 18px 50px rgba(17, 48, 40, 0.1),
+    0 4px 14px rgba(17, 48, 40, 0.06);
+
+  --shadow-button:
+    0 8px 20px rgba(23, 63, 53, 0.2);
+
+  --radius-small: 10px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-pill: 999px;
+
+  --transition-fast: 160ms ease;
+  --transition-standard: 240ms ease;
+
+  --page-width: 430px;
+}
+
+/* -----------------------------
+   2. Reset
+----------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--color-background);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-text);
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-primary-dark) 0,
+      var(--color-primary) 270px,
+      var(--color-background) 270px
+    );
+  font-family:
+    Inter,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+}
+
+/* -----------------------------
+   3. App Shell
+----------------------------- */
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.login-page {
+  position: relative;
+  z-index: 2;
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    20px
+    max(30px, env(safe-area-inset-bottom));
+}
+
+/* -----------------------------
+   4. Decorative Background
+----------------------------- */
+
+.login-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.background-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.16;
+  filter: blur(1px);
+}
+
+.background-shape--one {
+  top: -110px;
+  right: -120px;
+  width: 310px;
+  height: 310px;
+  background: var(--color-gold);
+}
+
+.background-shape--two {
+  top: 110px;
+  left: -155px;
+  width: 290px;
+  height: 290px;
+  border: 44px solid rgba(255, 255, 255, 0.12);
+}
+
+/* -----------------------------
+   5. Brand Header
+----------------------------- */
+
+.brand-header {
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #ffffff;
+}
+
+.brand-mark {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.brand-mountain {
+  position: absolute;
+  left: 11px;
+  top: 13px;
+  width: 29px;
+  height: 22px;
+  border-top: 3px solid var(--color-gold-light);
+  border-left: 3px solid var(--color-gold-light);
+  transform: rotate(45deg);
+}
+
+.brand-river {
+  position: absolute;
+  left: 9px;
+  bottom: 13px;
+  width: 34px;
+  height: 11px;
+  border-bottom: 3px solid #ffffff;
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name__primary {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand-name__secondary {
+  margin-top: 7px;
+  color: var(--color-gold-light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* -----------------------------
+   6. Introduction
+----------------------------- */
+
+.login-introduction {
+  margin: 42px 0 23px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--color-gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.login-introduction h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 8vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.login-introduction__text {
+  margin: 10px auto 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.94rem;
+}
+
+/* -----------------------------
+   7. Login Card
+----------------------------- */
+
+.login-card {
+  padding: 24px 20px 22px;
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+.login-card__header {
+  margin-bottom: 22px;
+}
+
+.login-card__header h2 {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 750;
+}
+
+.login-card__header p {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+/* -----------------------------
+   8. Form Fields
+----------------------------- */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label,
+.form-label-row label {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 48px;
+  color: var(--color-text);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.input-wrapper input::placeholder {
+  color: #919a96;
+}
+
+.input-wrapper input:hover {
+  border-color: #bdc7c2;
+}
+
+.input-wrapper input:focus {
+  background: #ffffff;
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 4px rgba(42, 93, 80, 0.12);
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  z-index: 1;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  place-items: center;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--color-primary);
+  background: rgba(23, 63, 53, 0.08);
+  outline: none;
+}
+
+/* -----------------------------
+   9. Remember ID Row
+----------------------------- */
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.checkbox-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.checkbox-control input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.checkbox-control__box {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border: 1.5px solid #aeb9b4;
+  border-radius: 6px;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.checkbox-control input:checked + .checkbox-control__box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox-control input:checked + .checkbox-control__box::after {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 9px;
+  content: "";
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.checkbox-control input:focus-visible + .checkbox-control__box {
+  box-shadow: 0 0 0 4px rgba(42, 93, 80, 0.14);
+}
+
+.checkbox-control__label {
+  color: var(--color-text-muted);
+  font-size: 0.79rem;
+}
+
+/* -----------------------------
+   10. Links
+----------------------------- */
+
+.text-link {
+  color: var(--color-primary-light);
+  font-weight: 700;
+  transition: color var(--transition-fast);
+}
+
+.text-link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.text-link--small {
+  font-size: 0.78rem;
+}
+
+/* -----------------------------
+   11. Buttons
+----------------------------- */
+
+.button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+  font-weight: 750;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(196, 164, 100, 0.5);
+  outline-offset: 3px;
+}
+
+.button--primary {
+  color: #ffffff;
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  box-shadow: var(--shadow-button);
+}
+
+.button--primary:hover {
+  box-shadow:
+    0 11px 24px rgba(23, 63, 53, 0.26);
+  transform: translateY(-1px);
+}
+
+.button--secondary {
+  color: var(--color-primary);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+}
+
+.button--secondary:hover {
+  background: var(--color-surface-soft);
+  border-color: #bbc5c0;
+}
+
+.button--text {
+  min-height: auto;
+  padding: 0;
+  color: var(--color-primary);
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.button--text:hover {
+  color: var(--color-primary-dark);
+}
+
+.button__icon {
+  color: var(--color-gold);
+}
+
+.biometric-button {
+  margin-top: -4px;
+}
+
+/* -----------------------------
+   12. Form Messages
+----------------------------- */
+
+.form-message {
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  font-size: 0.82rem;
+}
+
+.form-message--error {
+  color: var(--color-error);
+  background: var(--color-error-background);
+  border: 1px solid rgba(169, 54, 54, 0.2);
+}
+
+/* -----------------------------
+   13. Enrollment Panel
+----------------------------- */
+
+.enrollment-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 17px 18px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: var(--radius-medium);
+  backdrop-filter: blur(14px);
+}
+
+.enrollment-panel h2 {
+  margin: 0;
+  font-size: 0.89rem;
+}
+
+.enrollment-panel p {
+  max-width: 215px;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+}
+
+/* -----------------------------
+   14. Utility Navigation
+----------------------------- */
+
+.utility-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.utility-navigation a {
+  display: flex;
+  min-height: 82px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius-medium);
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-align: center;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.utility-navigation a:hover {
+  color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-2px);
+}
+
+.utility-navigation__icon {
+  color: var(--color-primary-light);
+}
+
+/* -----------------------------
+   15. Footer
+----------------------------- */
+
+.login-footer {
+  padding: 28px 0 4px;
+  color: var(--color-text-muted);
+  font-size: 0.69rem;
+  text-align: center;
+}
+
+.login-footer__badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.login-footer p {
+  margin: 10px 0 7px;
+}
+
+.login-footer nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.login-footer a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* -----------------------------
+   16. Desktop Presentation
+----------------------------- */
+
+@media (min-width: 700px) {
+  body {
+    display: grid;
+    padding: 32px 0;
+    background:
+      radial-gradient(
+        circle at 20% 15%,
+        rgba(196, 164, 100, 0.18),
+        transparent 28%
+      ),
+      linear-gradient(
+        135deg,
+        var(--color-primary-dark),
+        var(--color-primary)
+      );
+    place-items: center;
+  }
+
+  .app-shell {
+    width: var(--page-width);
+    min-height: 860px;
+    overflow: hidden;
+    background:
+      linear-gradient(
+        180deg,
+        var(--color-primary-dark) 0,
+        var(--color-primary) 270px,
+        var(--color-background) 270px
+      );
+    border: 10px solid #0c1512;
+    border-radius: 42px;
+    box-shadow:
+      0 35px 90px rgba(0, 0, 0, 0.35);
+  }
+
+  .login-page {
+    min-height: 860px;
+  }
+
+  .login-background {
+    position: absolute;
+  }
+}
+
+/* -----------------------------
+   17. Small Phones
+----------------------------- */
+
+@media (max-width: 360px) {
+  .login-page {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .login-card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .login-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .enrollment-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .utility-navigation {
+    gap: 7px;
+  }
+
+  .utility-navigation a {
+    min-height: 76px;
+    font-size: 0.7rem;
+  }
+}
+
+/* -----------------------------
+   18. Reduced Motion
+----------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+  /* -----------------------------
+   Loading States
+----------------------------- */
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+  transform: none;
+}
+
+.button-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: button-spin 700ms linear infinite;
+}
+
+.button--secondary .button-spinner {
+  border-color: rgba(23, 63, 53, 0.22);
+  border-top-color: var(--color-primary);
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   OUACHITA FINANCIAL
+   Home Dashboard Styles
+   ========================================================= */
+
+/* -----------------------------
+   1. Dashboard Page
+----------------------------- */
+
+.dashboard-body {
+  background: var(--color-background);
+}
+
+.dashboard-shell {
+  background: var(--color-background);
+}
+
+.dashboard-page {
+  position: relative;
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom:
+    calc(92px + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.dashboard-content {
+  padding: 0 18px 28px;
+}
+
+/* -----------------------------
+   2. Dashboard Header
+----------------------------- */
+
+.dashboard-header {
+  position: relative;
+  display: flex;
+  min-height: 164px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding:
+    max(30px, env(safe-area-inset-top))
+    20px
+    32px;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-primary-dark),
+      var(--color-primary-light)
+    );
+  border-radius: 0 0 28px 28px;
+}
+
+.dashboard-header::before {
+  position: absolute;
+  top: -85px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  content: "";
+  background: rgba(196, 164, 100, 0.14);
+  border-radius: 50%;
+}
+
+.dashboard-header::after {
+  position: absolute;
+  right: 52px;
+  bottom: -90px;
+  width: 180px;
+  height: 180px;
+  content: "";
+  border: 34px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+}
+
+.dashboard-header__identity,
+.dashboard-header__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-header__eyebrow {
+  margin: 0 0 3px;
+  color: var(--color-gold-light);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.dashboard-header__login {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.74rem;
+}
+
+.dashboard-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-button,
+.profile-button,
+.balance-visibility-button {
+  display: grid;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  place-items: center;
+}
+
+.icon-button {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+}
+
+.profile-button {
+  width: 42px;
+  height: 42px;
+  color: var(--color-primary-dark);
+  background: var(--color-gold-light);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.notification-indicator {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  background: #e8bd6d;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+}
+
+/* -----------------------------
+   3. Balance Hero Card
+----------------------------- */
+
+.balance-card {
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  padding: 22px 20px 18px;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      #214f43,
+      #102f28
+    );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  box-shadow:
+    0 18px 38px rgba(17, 48, 40, 0.19);
+}
+
+.balance-card__decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.balance-card__circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.balance-card__circle--one {
+  top: -65px;
+  right: -38px;
+  width: 160px;
+  height: 160px;
+  background: rgba(196, 164, 100, 0.15);
+}
+
+.balance-card__circle--two {
+  right: 58px;
+  bottom: -80px;
+  width: 145px;
+  height: 145px;
+  border: 24px solid rgba(255, 255, 255, 0.04);
+}
+
+.balance-card__header,
+.balance-card__footer,
+.balance-card__amount {
+  position: relative;
+  z-index: 1;
+}
+
+.balance-card__header,
+.balance-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.balance-card__header p {
+  margin: 0;
+}
+
+.balance-card__header > div > p:first-child {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.balance-card__accounts {
+  margin-top: 3px !important;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.68rem;
+}
+
+.balance-visibility-button {
+  width: 38px;
+  height: 38px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+
+.balance-card__amount {
+  margin: 21px 0 19px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.1rem, 10vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.balance-card__footer {
+  padding-top: 15px;
+  color: rgba(255, 255, 255, 0.62);
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  font-size: 0.72rem;
+}
+
+.balance-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--color-gold-light);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* -----------------------------
+   4. Sections
+----------------------------- */
+
+.dashboard-section {
+  margin-top: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.03rem;
+  font-weight: 780;
+}
+
+.section-link {
+  padding: 5px 0;
+  color: var(--color-primary-light);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* -----------------------------
+   5. Quick Actions
+----------------------------- */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.quick-action {
+  display: flex;
+  min-width: 0;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 5px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 6px 18px rgba(17, 48, 40, 0.05);
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.quick-action:hover {
+  border-color: rgba(42, 93, 80, 0.28);
+  box-shadow:
+    0 10px 22px rgba(17, 48, 40, 0.09);
+  transform: translateY(-2px);
+}
+
+.quick-action__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 14px;
+  place-items: center;
+}
+
+.quick-action > span:last-child {
+  overflow: hidden;
+  font-size: 0.69rem;
+  font-weight: 720;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -----------------------------
+   6. Account Cards
+----------------------------- */
+
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-card {
+  padding: 17px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 19px;
+  box-shadow:
+    0 8px 22px rgba(17, 48, 40, 0.055);
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.account-card:hover,
+.account-card:focus-visible {
+  border-color: rgba(42, 93, 80, 0.28);
+  box-shadow:
+    0 12px 28px rgba(17, 48, 40, 0.095);
+  transform: translateY(-2px);
+}
+
+.account-card:focus-visible {
+  box-shadow:
+    0 0 0 4px rgba(42, 93, 80, 0.12),
+    0 12px 28px rgba(17, 48, 40, 0.095);
+}
+
+.account-card__top,
+.account-card__identity,
+.account-card__details {
+  display: flex;
+  align-items: center;
+}
+
+.account-card__top {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-card__identity {
+  min-width: 0;
+  gap: 12px;
+}
+
+.account-card__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 14px;
+  place-items: center;
+}
+
+.account-card__identity div {
+  min-width: 0;
+}
+
+.account-card__identity h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 760;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-card__identity p {
+  margin: 3px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.69rem;
+}
+
+.account-card__arrow {
+  color: #9ca6a1;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.account-card__balance {
+  margin-top: 18px;
+}
+
+.account-card__balance p {
+  margin: 0 0 3px;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+.account-card__balance strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.52rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.account-card__details {
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 13px;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-light);
+  font-size: 0.68rem;
+}
+
+.account-card__details span:last-child {
+  color: var(--color-text);
+  font-weight: 670;
+  text-align: right;
+}
+
+.account-card--credit .account-card__icon {
+  color: #785f2d;
+  background: rgba(196, 164, 100, 0.16);
+}
+
+/* -----------------------------
+   7. Transaction List
+----------------------------- */
+
+.transaction-list {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 19px;
+  box-shadow:
+    0 8px 22px rgba(17, 48, 40, 0.05);
+}
+
+.transaction-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+}
+
+.transaction-row + .transaction-row {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.transaction-row__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.08);
+  border-radius: 13px;
+  place-items: center;
+}
+
+.transaction-row__icon--income {
+  color: #397c5f;
+  background: rgba(57, 124, 95, 0.11);
+}
+
+.transaction-row__details {
+  min-width: 0;
+}
+
+.transaction-row__details h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 730;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-row__details p {
+  overflow: hidden;
+  margin: 3px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-row__amount {
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 760;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.transaction-row__amount--income {
+  color: #287151;
+}
+
+/* -----------------------------
+   8. Spending Snapshot
+----------------------------- */
+
+.spending-card {
+  margin-top: 24px;
+  padding: 18px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(250, 248, 242, 0.98)
+    );
+  border: 1px solid var(--color-border-light);
+  border-radius: 19px;
+  box-shadow:
+    0 8px 22px rgba(17, 48, 40, 0.05);
+}
+
+.spending-card__header,
+.spending-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.spending-card__eyebrow {
+  margin: 0 0 3px;
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spending-card h2 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.spending-card__amount {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.spending-progress {
+  height: 8px;
+  margin: 18px 0 12px;
+  overflow: hidden;
+  background: #e5e7e2;
+  border-radius: var(--radius-pill);
+}
+
+.spending-progress span {
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-primary-light),
+      var(--color-gold)
+    );
+  border-radius: inherit;
+}
+
+.spending-card__footer {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.spending-card__footer button {
+  padding: 0;
+  color: var(--color-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 720;
+}
+
+/* -----------------------------
+   9. Bottom Navigation
+----------------------------- */
+
+.bottom-navigation {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(100%, var(--page-width));
+  min-height: 76px;
+  margin: 0 auto;
+  padding:
+    7px
+    8px
+    max(7px, env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--color-border-light);
+  box-shadow:
+    0 -10px 26px rgba(17, 48, 40, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.bottom-navigation__item {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #7d8983;
+  border-radius: 13px;
+  font-size: 0.59rem;
+  font-weight: 680;
+  text-align: center;
+}
+
+.bottom-navigation__item svg {
+  flex: 0 0 auto;
+}
+
+.bottom-navigation__item--active {
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.07);
+}
+
+.bottom-navigation__item--active::before {
+  position: absolute;
+  top: -7px;
+  width: 28px;
+  height: 3px;
+  content: "";
+  background: var(--color-gold);
+  border-radius: 0 0 4px 4px;
+}
+
+.bottom-navigation__primary-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin-top: -22px;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border: 4px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow:
+    0 7px 16px rgba(17, 48, 40, 0.22);
+  place-items: center;
+}
+
+.bottom-navigation__item:focus-visible {
+  outline: 3px solid rgba(42, 93, 80, 0.16);
+  outline-offset: -2px;
+}
+
+/* -----------------------------
+   10. Slide-Up Notification Panel
+----------------------------- */
+
+.dashboard-panel {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    visibility var(--transition-standard),
+    opacity var(--transition-standard);
+}
+
+.dashboard-panel[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dashboard-panel__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 20, 16, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.dashboard-panel__content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, var(--page-width));
+  max-height: 78vh;
+  margin: 0 auto;
+  padding:
+    20px
+    18px
+    max(28px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--color-background);
+  border-radius: 26px 26px 0 0;
+  box-shadow:
+    0 -22px 45px rgba(0, 0, 0, 0.24);
+  transform: translateY(100%);
+  transition: transform 280ms ease;
+}
+
+.dashboard-panel[aria-hidden="false"]
+.dashboard-panel__content {
+  transform: translateY(0);
+}
+
+.dashboard-panel__content::before {
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin: -6px auto 18px;
+  content: "";
+  background: #c7ceca;
+  border-radius: var(--radius-pill);
+}
+
+.dashboard-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-panel__header p {
+  margin: 0 0 2px;
+  color: var(--color-text-muted);
+  font-size: 0.67rem;
+}
+
+.dashboard-panel__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.panel-close-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.45rem;
+  line-height: 1;
+  place-items: center;
+}
+
+.notification-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 15px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+}
+
+.notification-card + .notification-card {
+  margin-top: 11px;
+}
+
+.notification-card__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 13px;
+  font-weight: 800;
+  place-items: center;
+}
+
+.notification-card h3 {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.notification-card p {
+  margin: 4px 0 7px;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+.notification-card time {
+  color: #909995;
+  font-size: 0.63rem;
+}
+
+/* -----------------------------
+   11. Hidden Balance State
+----------------------------- */
+
+.balance-hidden [data-balance] {
+  letter-spacing: 0.08em;
+}
+
+.balance-hidden .balance-card__amount {
+  font-family: inherit;
+  font-size: 2.2rem;
+}
+
+/* -----------------------------
+   12. Interactive States
+----------------------------- */
+
+.icon-button:hover,
+.balance-visibility-button:hover {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.icon-button:focus-visible,
+.profile-button:focus-visible,
+.balance-visibility-button:focus-visible,
+.balance-details-link:focus-visible,
+.section-link:focus-visible,
+.quick-action:focus-visible,
+.spending-card button:focus-visible,
+.panel-close-button:focus-visible {
+  outline: 3px solid rgba(196, 164, 100, 0.46);
+  outline-offset: 3px;
+}
+
+/* -----------------------------
+   13. Small Mobile Screens
+----------------------------- */
+
+@media (max-width: 370px) {
+  .dashboard-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .dashboard-header {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .quick-actions {
+    gap: 6px;
+  }
+
+  .quick-action {
+    min-height: 86px;
+  }
+
+  .quick-action__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .quick-action > span:last-child {
+    font-size: 0.62rem;
+  }
+
+  .account-card {
+    padding: 15px;
+  }
+
+  .transaction-row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .transaction-row__icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .bottom-navigation__item {
+    font-size: 0.54rem;
+  }
+}
+
+/* -----------------------------
+   14. Desktop Phone Preview
+----------------------------- */
+
+@media (min-width: 700px) {
+  .dashboard-body {
+    display: grid;
+    min-height: 100vh;
+    padding: 32px 0;
+    background:
+      radial-gradient(
+        circle at 18% 12%,
+        rgba(196, 164, 100, 0.18),
+        transparent 30%
+      ),
+      linear-gradient(
+        135deg,
+        var(--color-primary-dark),
+        var(--color-primary)
+      );
+    place-items: center;
+  }
+
+  .dashboard-shell {
+    position: relative;
+    width: var(--page-width);
+    height: 860px;
+    min-height: 860px;
+    overflow-y: auto;
+    border: 10px solid #0c1512;
+    border-radius: 42px;
+    box-shadow:
+      0 35px 90px rgba(0, 0, 0, 0.35);
+    scrollbar-width: none;
+  }
+
+  .dashboard-shell::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dashboard-page {
+    min-height: 100%;
+  }
+
+  .bottom-navigation {
+    position: sticky;
+    width: 100%;
+  }
+
+  .dashboard-panel {
+    position: absolute;
+  }
+
+  .dashboard-panel__content {
+    width: 100%;
+  }
+}
+
+/* -----------------------------
+   Dashboard Toast
+----------------------------- */
+
+.dashboard-toast {
+  position: fixed;
+  z-index: 100;
+  right: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100% - 40px);
+  padding: 12px 17px;
+  color: #ffffff;
+  background: rgba(15, 45, 38, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.22);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 16px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.dashboard-toast--visible {
+  opacity: 1;
+  transform: translate(50%, 0);
+}
+
+@media (min-width: 700px) {
+  .dashboard-toast {
+    bottom: 64px;
+  }
+}
+
+/* =========================================================
+   OUACHITA FINANCIAL
+   Accounts Page Styles
+   ========================================================= */
+
+/* -----------------------------
+   1. Accessibility Utility
+----------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -----------------------------
+   2. Accounts Page Layout
+----------------------------- */
+
+.accounts-page {
+  position: relative;
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom:
+    calc(94px + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.accounts-content {
+  padding: 22px 18px 30px;
+}
+
+/* -----------------------------
+   3. General Page Header
+----------------------------- */
+
+.page-header {
+  position: relative;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-primary-dark),
+      var(--color-primary-light)
+    );
+  border-radius: 0 0 26px 26px;
+}
+
+.page-header::before {
+  position: absolute;
+  top: -80px;
+  right: -58px;
+  width: 200px;
+  height: 200px;
+  content: "";
+  background: rgba(196, 164, 100, 0.13);
+  border-radius: 50%;
+}
+
+.page-header__top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  min-height: 118px;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    18px
+    24px;
+}
+
+.page-header__back {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  place-items: center;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.page-header__back:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(-2px);
+}
+
+.page-header__title {
+  min-width: 0;
+  text-align: center;
+}
+
+.page-header__title p {
+  margin: 0 0 2px;
+  color: var(--color-gold-light);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-header__title h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+.page-header__action {
+  color: #ffffff;
+}
+
+/* -----------------------------
+   4. Account Selector Section
+----------------------------- */
+
+.account-selector-section {
+  margin-bottom: 24px;
+}
+
+.balance-visibility-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--color-primary-light);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.balance-visibility-control:hover {
+  color: var(--color-primary-dark);
+}
+
+.account-selector {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 5px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.account-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.account-selector__item {
+  display: grid;
+  grid-template-columns: 38px minmax(92px, 1fr);
+  grid-template-rows: auto auto;
+  min-width: 188px;
+  padding: 14px;
+  color: var(--color-text);
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 7px 18px rgba(17, 48, 40, 0.05);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.account-selector__item:hover {
+  border-color: rgba(42, 93, 80, 0.27);
+  box-shadow:
+    0 10px 23px rgba(17, 48, 40, 0.08);
+  transform: translateY(-2px);
+}
+
+.account-selector__item--active {
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border-color: transparent;
+  box-shadow:
+    0 12px 27px rgba(17, 48, 40, 0.2);
+}
+
+.account-selector__icon {
+  display: grid;
+  grid-row: 1 / span 2;
+  width: 36px;
+  height: 36px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 12px;
+  place-items: center;
+}
+
+.account-selector__icon--gold {
+  color: #795f2b;
+  background: rgba(196, 164, 100, 0.16);
+}
+
+.account-selector__item--active .account-selector__icon {
+  color: var(--color-primary-dark);
+  background: var(--color-gold-light);
+}
+
+.account-selector__identity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 9px;
+}
+
+.account-selector__identity strong {
+  overflow: hidden;
+  font-size: 0.77rem;
+  font-weight: 760;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-selector__identity small {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+.account-selector__item--active
+.account-selector__identity small {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.account-selector__balance {
+  grid-column: 2;
+  margin-top: 9px;
+  padding-left: 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* -----------------------------
+   5. Account Detail Panels
+----------------------------- */
+
+.account-detail-panel[hidden] {
+  display: none;
+}
+
+.account-detail-panel {
+  animation: account-panel-enter 220ms ease;
+}
+
+@keyframes account-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -----------------------------
+   6. Account Overview Card
+----------------------------- */
+
+.account-overview-card {
+  position: relative;
+  padding: 20px;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      #245247,
+      #123128
+    );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 21px;
+  box-shadow:
+    0 16px 34px rgba(17, 48, 40, 0.18);
+}
+
+.account-overview-card::before {
+  position: absolute;
+  top: -70px;
+  right: -45px;
+  width: 170px;
+  height: 170px;
+  content: "";
+  background: rgba(196, 164, 100, 0.15);
+  border-radius: 50%;
+}
+
+.account-overview-card--credit {
+  background:
+    linear-gradient(
+      145deg,
+      #473d2c,
+      #211c15
+    );
+}
+
+.account-overview-card__header,
+.account-overview-card__details,
+.account-overview-card__amount {
+  position: relative;
+  z-index: 1;
+}
+
+.account-overview-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.account-overview-card__eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-gold-light);
+  font-size: 0.67rem;
+  font-weight: 780;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.account-overview-card h2 {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.account-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 0 10px;
+  color: #dbf3e7;
+  background: rgba(137, 210, 176, 0.14);
+  border: 1px solid rgba(172, 228, 199, 0.18);
+  border-radius: var(--radius-pill);
+  font-size: 0.62rem;
+  font-weight: 750;
+}
+
+.account-status--gold {
+  color: var(--color-gold-light);
+  background: rgba(196, 164, 100, 0.13);
+  border-color: rgba(196, 164, 100, 0.2);
+}
+
+.account-overview-card__amount {
+  margin: 24px 0 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 10vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.account-overview-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.account-overview-card__details div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-overview-card__details span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.65rem;
+}
+
+.account-overview-card__details strong {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -----------------------------
+   7. Account Actions
+----------------------------- */
+
+.account-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.account-action-button {
+  display: flex;
+  min-height: 80px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 5px;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 17px rgba(17, 48, 40, 0.05);
+  cursor: pointer;
+  font-size: 0.67rem;
+  font-weight: 720;
+  text-align: center;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.account-action-button:hover {
+  border-color: rgba(42, 93, 80, 0.27);
+  box-shadow:
+    0 9px 21px rgba(17, 48, 40, 0.08);
+  transform: translateY(-2px);
+}
+
+/* -----------------------------
+   8. Transactions Section
+----------------------------- */
+
+.account-transactions-section {
+  margin-top: 27px;
+}
+
+.transaction-filter-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.transaction-filter-button:hover {
+  background: var(--color-surface-soft);
+}
+
+.transaction-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.transaction-search svg {
+  position: absolute;
+  left: 15px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.transaction-search input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px 0 45px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  outline: none;
+  box-shadow:
+    0 5px 15px rgba(17, 48, 40, 0.04);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.transaction-search input::placeholder {
+  color: #929b97;
+}
+
+.transaction-search input:focus {
+  border-color: var(--color-primary-light);
+  box-shadow:
+    0 0 0 4px rgba(42, 93, 80, 0.11);
+}
+
+.transaction-date-group {
+  margin-top: 20px;
+}
+
+.transaction-date-group > h3 {
+  margin: 0 0 9px;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.transaction-row--button {
+  width: 100%;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--transition-fast);
+}
+
+.transaction-row--button:hover {
+  background: var(--color-surface-soft);
+}
+
+.transaction-row--button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid rgba(42, 93, 80, 0.14);
+  outline-offset: -3px;
+}
+
+.transaction-row__details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.transaction-row__details strong {
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 730;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-row__details small {
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-row__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+}
+
+.transaction-row__right strong {
+  font-size: 0.75rem;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+.transaction-row__right small {
+  color: var(--color-text-muted);
+  font-size: 0.61rem;
+  white-space: nowrap;
+}
+
+.load-more-transactions {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 15px;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.73rem;
+  font-weight: 730;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.load-more-transactions:hover {
+  background: var(--color-surface);
+  border-color: rgba(42, 93, 80, 0.32);
+}
+
+/* -----------------------------
+   9. Account Information
+----------------------------- */
+
+.account-information-card {
+  margin-top: 27px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 19px;
+  box-shadow:
+    0 7px 20px rgba(17, 48, 40, 0.05);
+}
+
+.account-information-card dl {
+  margin: 0;
+}
+
+.account-information-card dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px 0;
+}
+
+.account-information-card dl div + div {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.account-information-card dt {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+.account-information-card dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 710;
+  text-align: right;
+}
+
+/* -----------------------------
+   10. Empty Account State
+----------------------------- */
+
+.empty-account-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 18px;
+  padding: 34px 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 22px rgba(17, 48, 40, 0.05);
+  text-align: center;
+}
+
+.empty-account-state__icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 18px;
+  place-items: center;
+}
+
+.empty-account-state h2 {
+  margin: 16px 0 5px;
+  font-size: 1rem;
+}
+
+.empty-account-state p {
+  max-width: 260px;
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.empty-account-state .button {
+  width: 100%;
+  max-width: 230px;
+}
+
+/* -----------------------------
+   11. Credit Summary
+----------------------------- */
+
+.credit-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+  margin-top: 15px;
+}
+
+.credit-summary-grid article {
+  display: flex;
+  min-height: 94px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 18px rgba(17, 48, 40, 0.045);
+}
+
+.credit-summary-grid span {
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+}
+
+.credit-summary-grid strong {
+  margin-top: 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.credit-payment-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* -----------------------------
+   12. Filtered Transaction State
+----------------------------- */
+
+.transaction-row--hidden,
+.transaction-date-group--hidden {
+  display: none;
+}
+
+.transaction-search-empty {
+  margin-top: 15px;
+  padding: 22px 18px;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* -----------------------------
+   13. Balance Privacy
+----------------------------- */
+
+.accounts-page.balance-hidden [data-balance] {
+  letter-spacing: 0.09em;
+}
+
+/* -----------------------------
+   14. Focus States
+----------------------------- */
+
+.page-header__back:focus-visible,
+.account-selector__item:focus-visible,
+.balance-visibility-control:focus-visible,
+.transaction-filter-button:focus-visible,
+.load-more-transactions:focus-visible,
+.account-action-button:focus-visible {
+  outline: 3px solid rgba(196, 164, 100, 0.48);
+  outline-offset: 3px;
+}
+
+/* -----------------------------
+   15. Small Mobile Screens
+----------------------------- */
+
+@media (max-width: 370px) {
+  .accounts-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .page-header__top {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .account-selector__item {
+    min-width: 174px;
+    padding: 12px;
+  }
+
+  .account-overview-card {
+    padding: 17px;
+  }
+
+  .account-overview-card__details {
+    grid-template-columns: 1fr;
+  }
+
+  .account-overview-card__details div + div {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .account-actions {
+    gap: 6px;
+  }
+
+  .account-action-button {
+    min-height: 75px;
+    font-size: 0.62rem;
+  }
+
+  .credit-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -----------------------------
+   16. Desktop Phone Preview
+----------------------------- */
+
+@media (min-width: 700px) {
+  .accounts-page {
+    min-height: 100%;
+  }
+}
+
+/* =========================================================
+   OUACHITA FINANCIAL
+   Move Money Page Styles
+   ========================================================= */
+
+/* -----------------------------
+   1. Page Layout
+----------------------------- */
+
+.move-money-page {
+  position: relative;
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom:
+    calc(96px + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.move-money-content {
+  padding: 22px 18px 32px;
+}
+
+/* -----------------------------
+   2. Service Selector
+----------------------------- */
+
+.money-service-section {
+  margin-bottom: 24px;
+}
+
+.money-service-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.money-service-tab {
+  display: flex;
+  min-width: 0;
+  min-height: 94px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 6px;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 6px 18px rgba(17, 48, 40, 0.05);
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 720;
+  text-align: center;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.money-service-tab:hover {
+  color: var(--color-primary);
+  border-color: rgba(42, 93, 80, 0.28);
+  box-shadow:
+    0 10px 23px rgba(17, 48, 40, 0.09);
+  transform: translateY(-2px);
+}
+
+.money-service-tab--active {
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border-color: transparent;
+  box-shadow:
+    0 12px 28px rgba(17, 48, 40, 0.2);
+}
+
+.money-service-tab__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 14px;
+  place-items: center;
+}
+
+.money-service-tab--active .money-service-tab__icon {
+  color: var(--color-primary-dark);
+  background: var(--color-gold-light);
+}
+
+/* -----------------------------
+   3. Service Panels
+----------------------------- */
+
+.money-service-panel[hidden] {
+  display: none;
+}
+
+.money-service-panel {
+  animation: money-panel-enter 220ms ease;
+}
+
+@keyframes money-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.money-form-heading {
+  margin-bottom: 18px;
+}
+
+.money-form-heading__eyebrow {
+  margin: 0 0 5px;
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.money-form-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.18rem;
+}
+
+.money-form-heading > p:last-child {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+}
+
+/* -----------------------------
+   4. Form Card
+----------------------------- */
+
+.money-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 21px;
+  box-shadow:
+    0 10px 26px rgba(17, 48, 40, 0.065);
+}
+
+.money-form .form-group {
+  gap: 8px;
+}
+
+.money-form .form-group label {
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 720;
+}
+
+.optional-label {
+  margin-left: 5px;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+  font-weight: 500;
+}
+
+/* -----------------------------
+   5. Standard Inputs
+----------------------------- */
+
+.standard-input,
+.select-wrapper select,
+.currency-input input {
+  width: 100%;
+  min-height: 52px;
+  color: var(--color-text);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  outline: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.standard-input {
+  padding: 0 14px;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  padding: 0 42px 0 14px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-wrapper svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.standard-input:hover,
+.select-wrapper select:hover,
+.currency-input input:hover {
+  border-color: #bbc5c0;
+}
+
+.standard-input:focus,
+.select-wrapper select:focus,
+.currency-input input:focus {
+  background: #ffffff;
+  border-color: var(--color-primary-light);
+  box-shadow:
+    0 0 0 4px rgba(42, 93, 80, 0.11);
+}
+
+.standard-input::placeholder,
+.currency-input input::placeholder {
+  color: #959e99;
+}
+
+/* -----------------------------
+   6. Currency Input
+----------------------------- */
+
+.currency-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.currency-input > span {
+  position: absolute;
+  left: 16px;
+  z-index: 1;
+  color: var(--color-primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.currency-input input {
+  padding: 0 15px 0 34px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.currency-input input::-webkit-inner-spin-button,
+.currency-input input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* -----------------------------
+   7. Form Helpers
+----------------------------- */
+
+.form-helper-text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+}
+
+.money-submit-button {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* -----------------------------
+   8. Account Swap Button
+----------------------------- */
+
+.account-swap-button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  align-self: center;
+  margin: -7px 0;
+  padding: 0;
+  color: var(--color-primary);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow:
+    0 5px 14px rgba(17, 48, 40, 0.07);
+  place-items: center;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.account-swap-button:hover {
+  background: #ffffff;
+  box-shadow:
+    0 8px 18px rgba(17, 48, 40, 0.11);
+  transform: rotate(180deg);
+}
+
+/* -----------------------------
+   9. Add Payee Button
+----------------------------- */
+
+.add-payee-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -4px;
+  padding: 0 14px;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px dashed rgba(42, 93, 80, 0.35);
+  border-radius: 13px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 720;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.add-payee-button span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.add-payee-button:hover {
+  background: rgba(42, 93, 80, 0.05);
+  border-color: var(--color-primary-light);
+}
+
+/* -----------------------------
+   10. Card Payment Summary
+----------------------------- */
+
+.card-payment-summary {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 20px;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      #4e422f,
+      #211c15
+    );
+  border-radius: 21px;
+  box-shadow:
+    0 16px 34px rgba(34, 28, 20, 0.22);
+}
+
+.card-payment-summary::before {
+  position: absolute;
+  top: -70px;
+  right: -45px;
+  width: 170px;
+  height: 170px;
+  content: "";
+  background: rgba(196, 164, 100, 0.15);
+  border-radius: 50%;
+}
+
+.card-payment-summary__top,
+.card-payment-summary__balance,
+.card-payment-summary__details {
+  position: relative;
+  z-index: 1;
+}
+
+.card-payment-summary__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.card-payment-summary__top p {
+  margin: 0 0 4px;
+  color: var(--color-gold-light);
+  font-size: 0.67rem;
+  font-weight: 780;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-payment-summary__top h2 {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+}
+
+.card-payment-summary__top > span {
+  color: var(--color-gold-light);
+  font-size: 0.84rem;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.card-payment-summary__balance {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 22px 0 20px;
+}
+
+.card-payment-summary__balance span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.68rem;
+}
+
+.card-payment-summary__balance strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.card-payment-summary__details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-payment-summary__details div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-payment-summary__details span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.64rem;
+}
+
+.card-payment-summary__details strong {
+  font-size: 0.75rem;
+}
+
+/* -----------------------------
+   11. Payment Amount Options
+----------------------------- */
+
+.payment-amount-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.payment-amount-options legend {
+  margin-bottom: 8px;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 720;
+}
+
+.payment-amount-options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 58px;
+  padding: 11px 13px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.payment-amount-options label:hover {
+  border-color: rgba(42, 93, 80, 0.32);
+}
+
+.payment-amount-options input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: var(--color-primary);
+}
+
+.payment-amount-options label:has(input:checked) {
+  background: rgba(42, 93, 80, 0.06);
+  border-color: var(--color-primary-light);
+  box-shadow:
+    0 0 0 3px rgba(42, 93, 80, 0.08);
+}
+
+.payment-amount-options label > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.payment-amount-options strong {
+  font-size: 0.75rem;
+}
+
+.payment-amount-options small {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 0.64rem;
+}
+
+.custom-card-payment[hidden] {
+  display: none;
+}
+
+/* -----------------------------
+   12. Scheduled Activity
+----------------------------- */
+
+.scheduled-payments-section {
+  margin-top: 28px;
+}
+
+.scheduled-payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.scheduled-payment-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 7px 19px rgba(17, 48, 40, 0.05);
+}
+
+.scheduled-payment-card__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 13px;
+  place-items: center;
+}
+
+.scheduled-payment-card__details {
+  min-width: 0;
+}
+
+.scheduled-payment-card__details h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scheduled-payment-card__details p {
+  overflow: hidden;
+  margin: 3px 0 1px;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scheduled-payment-card__details time {
+  color: #8f9994;
+  font-size: 0.61rem;
+}
+
+.scheduled-payment-card > strong {
+  font-size: 0.76rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* -----------------------------
+   13. Review Modal
+----------------------------- */
+
+.payment-review-modal,
+.payment-receipt-modal {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    visibility var(--transition-standard),
+    opacity var(--transition-standard);
+}
+
+.payment-review-modal[aria-hidden="false"],
+.payment-receipt-modal[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.payment-review-modal__backdrop,
+.payment-receipt-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 19, 15, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.payment-review-modal__dialog {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, var(--page-width));
+  max-height: 86vh;
+  margin: 0 auto;
+  padding:
+    18px
+    18px
+    max(26px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--color-background);
+  border-radius: 27px 27px 0 0;
+  box-shadow:
+    0 -24px 50px rgba(0, 0, 0, 0.28);
+  transform: translateY(100%);
+  transition: transform 280ms ease;
+}
+
+.payment-review-modal[aria-hidden="false"]
+.payment-review-modal__dialog {
+  transform: translateY(0);
+}
+
+.payment-review-modal__handle {
+  width: 42px;
+  height: 4px;
+  margin: -3px auto 17px;
+  background: #c6cdca;
+  border-radius: var(--radius-pill);
+}
+
+.payment-review-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.payment-review-modal__header p {
+  margin: 0 0 3px;
+  color: var(--color-gold);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.payment-review-modal__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* -----------------------------
+   14. Review Summary
+----------------------------- */
+
+.payment-review-modal__summary {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 18px;
+  box-shadow:
+    0 7px 20px rgba(17, 48, 40, 0.05);
+}
+
+.payment-review-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px;
+}
+
+.payment-review-row + .payment-review-row {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.payment-review-row span {
+  color: var(--color-text-muted);
+  font-size: 0.69rem;
+}
+
+.payment-review-row strong {
+  max-width: 58%;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.payment-review-row--amount strong {
+  color: var(--color-primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+}
+
+.payment-review-modal__actions {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.payment-review-modal__actions .button {
+  width: 100%;
+}
+
+/* -----------------------------
+   15. Receipt Modal
+----------------------------- */
+
+.payment-receipt-modal__dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 34px), 390px);
+  max-height: calc(100vh - 50px);
+  padding: 27px 21px 22px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-radius: 24px;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transform:
+    translate(-50%, -46%)
+    scale(0.96);
+  transition: transform 240ms ease;
+}
+
+.payment-receipt-modal[aria-hidden="false"]
+.payment-receipt-modal__dialog {
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+.payment-receipt-modal__icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 15px;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border-radius: 50%;
+  box-shadow:
+    0 12px 26px rgba(23, 63, 53, 0.22);
+  place-items: center;
+}
+
+.payment-receipt-modal__eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.payment-receipt-modal h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+}
+
+.payment-receipt-modal__message {
+  margin: 8px auto 18px;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+}
+
+.payment-receipt-details {
+  margin: 0 0 18px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.payment-receipt-details div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+}
+
+.payment-receipt-details div + div {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.payment-receipt-details dt {
+  color: var(--color-text-muted);
+  font-size: 0.67rem;
+}
+
+.payment-receipt-details dd {
+  margin: 0;
+  font-size: 0.69rem;
+  font-weight: 720;
+  text-align: right;
+}
+
+.payment-receipt-modal .button {
+  width: 100%;
+}
+
+/* -----------------------------
+   16. Invalid Field State
+----------------------------- */
+
+.field-invalid {
+  border-color: var(--color-error) !important;
+  box-shadow:
+    0 0 0 4px rgba(169, 54, 54, 0.09) !important;
+}
+
+/* -----------------------------
+   17. Focus States
+----------------------------- */
+
+.money-service-tab:focus-visible,
+.account-swap-button:focus-visible,
+.add-payee-button:focus-visible {
+  outline: 3px solid rgba(196, 164, 100, 0.48);
+  outline-offset: 3px;
+}
+
+/* -----------------------------
+   18. Small Mobile Screens
+----------------------------- */
+
+@media (max-width: 370px) {
+  .move-money-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .money-service-tabs {
+    gap: 6px;
+  }
+
+  .money-service-tab {
+    min-height: 88px;
+    padding-right: 3px;
+    padding-left: 3px;
+    font-size: 0.62rem;
+  }
+
+  .money-service-tab__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .money-form {
+    padding: 17px;
+  }
+
+  .card-payment-summary {
+    padding: 17px;
+  }
+
+  .card-payment-summary__details {
+    grid-template-columns: 1fr;
+  }
+
+  .card-payment-summary__details div + div {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .scheduled-payment-card {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .scheduled-payment-card__icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .payment-review-modal__actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -----------------------------
+   19. Desktop Phone Preview
+----------------------------- */
+
+@media (min-width: 700px) {
+  .move-money-page {
+    min-height: 100%;
+  }
+
+  .payment-review-modal,
+  .payment-receipt-modal {
+    position: absolute;
+  }
+
+  .payment-review-modal__dialog {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   OUACHITA FINANCIAL
+   Mobile Deposit Page Styles
+   ========================================================= */
+
+/* -----------------------------
+   1. Page Layout
+----------------------------- */
+
+.deposit-page {
+  position: relative;
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom:
+    calc(96px + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.deposit-content {
+  padding: 22px 18px 32px;
+}
+
+/* -----------------------------
+   2. Introduction
+----------------------------- */
+
+.deposit-introduction {
+  margin-bottom: 18px;
+}
+
+.deposit-introduction__eyebrow {
+  margin: 0 0 5px;
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.deposit-introduction h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.2rem;
+}
+
+.deposit-introduction > p:last-child {
+  margin: 7px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+/* -----------------------------
+   3. Deposit Limit Card
+----------------------------- */
+
+.deposit-limit-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 15px 16px;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border-radius: 18px;
+  box-shadow:
+    0 12px 28px rgba(17, 48, 40, 0.18);
+}
+
+.deposit-limit-card__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  color: var(--color-primary-dark);
+  background: var(--color-gold-light);
+  border-radius: 14px;
+  place-items: center;
+}
+
+.deposit-limit-card__content {
+  min-width: 0;
+}
+
+.deposit-limit-card__content h2 {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
+.deposit-limit-card__content p {
+  margin: 4px 0 0;
+  font-size: 0.7rem;
+}
+
+.deposit-limit-card__content strong {
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+
+.deposit-limit-card__status {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  padding: 0 9px;
+  color: #dcf4e7;
+  background: rgba(170, 229, 199, 0.12);
+  border: 1px solid rgba(170, 229, 199, 0.18);
+  border-radius: var(--radius-pill);
+  font-size: 0.59rem;
+  font-weight: 750;
+}
+
+/* -----------------------------
+   4. Deposit Form
+----------------------------- */
+
+.deposit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 21px;
+  box-shadow:
+    0 10px 26px rgba(17, 48, 40, 0.065);
+}
+
+.deposit-form .form-group {
+  gap: 8px;
+}
+
+.deposit-form .form-group label {
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 720;
+}
+
+.deposit-submit-button {
+  width: 100%;
+}
+
+/* -----------------------------
+   5. Check Capture Fieldset
+----------------------------- */
+
+.check-capture-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check-capture-fieldset > legend {
+  margin-bottom: 1px;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 740;
+}
+
+/* -----------------------------
+   6. Check Capture Card
+----------------------------- */
+
+.check-capture-card {
+  padding: 15px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+}
+
+.check-capture-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.check-capture-card__header > div > span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--color-gold);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.check-capture-card__header h2 {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.check-capture-status {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  padding: 0 9px;
+  color: #8a5c2e;
+  background: #fff5e7;
+  border: 1px solid #edd8b8;
+  border-radius: var(--radius-pill);
+  font-size: 0.59rem;
+  font-weight: 730;
+}
+
+.check-capture-status--complete {
+  color: #286d50;
+  background: #edf8f2;
+  border-color: #cfe8db;
+}
+
+/* -----------------------------
+   7. Check Capture Area
+----------------------------- */
+
+.check-capture-area {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 155px;
+  padding: 18px;
+  overflow: hidden;
+  color: var(--color-primary);
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #f8f6ef
+    );
+  border: 1.5px dashed #b9c4bf;
+  border-radius: 16px;
+  cursor: pointer;
+  place-items: center;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.check-capture-area::before {
+  position: absolute;
+  inset: 13px;
+  content: "";
+  border: 1px solid rgba(42, 93, 80, 0.07);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.check-capture-area:hover {
+  background: #ffffff;
+  border-color: var(--color-primary-light);
+  box-shadow:
+    0 8px 20px rgba(17, 48, 40, 0.08);
+  transform: translateY(-1px);
+}
+
+.check-capture-area--captured {
+  color: #2f7758;
+  background:
+    linear-gradient(
+      145deg,
+      #f4fbf7,
+      #ecf7f1
+    );
+  border-style: solid;
+  border-color: #a8d0bb;
+}
+
+.check-capture-area__preview,
+.check-capture-area__success {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 260px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.check-capture-area__preview svg,
+.check-capture-area__success svg {
+  margin-bottom: 9px;
+}
+
+.check-capture-area__preview strong,
+.check-capture-area__success strong {
+  font-size: 0.79rem;
+}
+
+.check-capture-area__preview small,
+.check-capture-area__success small {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+.check-capture-instructions {
+  margin: 10px 1px 0;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+/* -----------------------------
+   8. Deposit Availability
+----------------------------- */
+
+.deposit-availability-card {
+  padding: 15px;
+  background: rgba(42, 93, 80, 0.055);
+  border: 1px solid rgba(42, 93, 80, 0.12);
+  border-radius: 16px;
+}
+
+.deposit-availability-card__header {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+}
+
+.deposit-availability-card__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 12px;
+  place-items: center;
+}
+
+.deposit-availability-card__header h2 {
+  margin: 0;
+  font-size: 0.77rem;
+}
+
+.deposit-availability-card__header p {
+  margin: 3px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+.deposit-availability-card__details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(42, 93, 80, 0.1);
+}
+
+.deposit-availability-card__details span {
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+.deposit-availability-card__details strong {
+  font-size: 0.66rem;
+  text-align: right;
+}
+
+/* -----------------------------
+   9. Deposit Agreement
+----------------------------- */
+
+.deposit-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.deposit-agreement input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.deposit-agreement__box {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  background: #ffffff;
+  border: 1.5px solid #aeb9b4;
+  border-radius: 6px;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.deposit-agreement input:checked + .deposit-agreement__box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.deposit-agreement input:checked + .deposit-agreement__box::after {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 9px;
+  content: "";
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.deposit-agreement input:focus-visible + .deposit-agreement__box {
+  box-shadow:
+    0 0 0 4px rgba(42, 93, 80, 0.13);
+}
+
+.deposit-agreement > span:last-child {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+/* -----------------------------
+   10. Deposit History
+----------------------------- */
+
+.deposit-history-section {
+  margin-top: 28px;
+}
+
+.deposit-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.deposit-history-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 7px 19px rgba(17, 48, 40, 0.05);
+}
+
+.deposit-history-card__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  color: #317657;
+  background: rgba(49, 118, 87, 0.1);
+  border-radius: 13px;
+  place-items: center;
+}
+
+.deposit-history-card__details {
+  min-width: 0;
+}
+
+.deposit-history-card__details h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.77rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deposit-history-card__details p {
+  overflow: hidden;
+  margin: 3px 0 1px;
+  color: var(--color-text-muted);
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deposit-history-card__details time {
+  color: #8d9792;
+  font-size: 0.61rem;
+}
+
+.deposit-history-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+}
+
+.deposit-history-card__right strong {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.deposit-history-card__right span {
+  color: #2f7758;
+  font-size: 0.59rem;
+  font-weight: 710;
+}
+
+/* -----------------------------
+   11. Review and Receipt Modals
+----------------------------- */
+
+.deposit-review-modal,
+.deposit-receipt-modal {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    visibility var(--transition-standard),
+    opacity var(--transition-standard);
+}
+
+.deposit-review-modal[aria-hidden="false"],
+.deposit-receipt-modal[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.deposit-review-modal__backdrop,
+.deposit-receipt-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 19, 15, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+/* -----------------------------
+   12. Review Sheet
+----------------------------- */
+
+.deposit-review-modal__dialog {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, var(--page-width));
+  max-height: 87vh;
+  margin: 0 auto;
+  padding:
+    18px
+    18px
+    max(26px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--color-background);
+  border-radius: 27px 27px 0 0;
+  box-shadow:
+    0 -24px 50px rgba(0, 0, 0, 0.28);
+  transform: translateY(100%);
+  transition: transform 280ms ease;
+}
+
+.deposit-review-modal[aria-hidden="false"]
+.deposit-review-modal__dialog {
+  transform: translateY(0);
+}
+
+.deposit-review-modal__handle {
+  width: 42px;
+  height: 4px;
+  margin: -3px auto 17px;
+  background: #c6cdca;
+  border-radius: var(--radius-pill);
+}
+
+.deposit-review-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.deposit-review-modal__header p {
+  margin: 0 0 3px;
+  color: var(--color-gold);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.deposit-review-modal__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.deposit-review-summary {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 18px;
+  box-shadow:
+    0 7px 20px rgba(17, 48, 40, 0.05);
+}
+
+.deposit-review-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px;
+}
+
+.deposit-review-row + .deposit-review-row {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.deposit-review-row span {
+  color: var(--color-text-muted);
+  font-size: 0.69rem;
+}
+
+.deposit-review-row strong {
+  max-width: 58%;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.deposit-review-row--amount strong {
+  color: var(--color-primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+}
+
+.deposit-review-notice {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 13px 14px;
+  color: var(--color-text-muted);
+  background: rgba(196, 164, 100, 0.09);
+  border: 1px solid rgba(196, 164, 100, 0.18);
+  border-radius: 15px;
+}
+
+.deposit-review-notice > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  color: #836b39;
+  background: rgba(196, 164, 100, 0.15);
+  border-radius: 10px;
+  place-items: center;
+}
+
+.deposit-review-notice p {
+  margin: 0;
+  font-size: 0.65rem;
+}
+
+.deposit-review-modal__actions {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.deposit-review-modal__actions .button {
+  width: 100%;
+}
+
+/* -----------------------------
+   13. Receipt Modal
+----------------------------- */
+
+.deposit-receipt-modal__dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 34px), 390px);
+  max-height: calc(100vh - 50px);
+  padding: 27px 21px 22px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-radius: 24px;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transform:
+    translate(-50%, -46%)
+    scale(0.96);
+  transition: transform 240ms ease;
+}
+
+.deposit-receipt-modal[aria-hidden="false"]
+.deposit-receipt-modal__dialog {
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+.deposit-receipt-modal__icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 15px;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border-radius: 50%;
+  box-shadow:
+    0 12px 26px rgba(23, 63, 53, 0.22);
+  place-items: center;
+}
+
+.deposit-receipt-modal__eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.deposit-receipt-modal h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.42rem;
+}
+
+.deposit-receipt-modal__message {
+  margin: 8px auto 18px;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+}
+
+.deposit-receipt-details {
+  margin: 0 0 18px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.deposit-receipt-details div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+}
+
+.deposit-receipt-details div + div {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.deposit-receipt-details dt {
+  color: var(--color-text-muted);
+  font-size: 0.67rem;
+}
+
+.deposit-receipt-details dd {
+  margin: 0;
+  font-size: 0.69rem;
+  font-weight: 720;
+  text-align: right;
+}
+
+.deposit-receipt-modal .button {
+  width: 100%;
+}
+
+/* -----------------------------
+   14. Focus and Invalid States
+----------------------------- */
+
+.check-capture-area:focus-visible,
+.deposit-history-section .section-link:focus-visible {
+  outline: 3px solid rgba(196, 164, 100, 0.48);
+  outline-offset: 3px;
+}
+
+.deposit-agreement--invalid {
+  padding: 10px;
+  background: var(--color-error-background);
+  border: 1px solid rgba(169, 54, 54, 0.2);
+  border-radius: 12px;
+}
+
+/* -----------------------------
+   15. Small Mobile Screens
+----------------------------- */
+
+@media (max-width: 370px) {
+  .deposit-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .deposit-limit-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .deposit-limit-card__status {
+    grid-column: 2;
+    width: max-content;
+  }
+
+  .deposit-form {
+    padding: 17px;
+  }
+
+  .check-capture-area {
+    min-height: 145px;
+  }
+
+  .deposit-history-card {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .deposit-history-card__icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .deposit-review-modal__actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -----------------------------
+   16. Desktop Phone Preview
+----------------------------- */
+
+@media (min-width: 700px) {
+  .deposit-page {
+    min-height: 100%;
+  }
+
+  .deposit-review-modal,
+  .deposit-receipt-modal {
+    position: absolute;
+  }
+
+  .deposit-review-modal__dialog {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   OUACHITA FINANCIAL
+   More Page Styles
+   ========================================================= */
+
+/* -----------------------------
+   1. Page Layout
+----------------------------- */
+
+.more-page {
+  position: relative;
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom:
+    calc(96px + env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.more-content {
+  padding: 22px 18px 34px;
+}
+
+/* -----------------------------
+   2. Profile Summary
+----------------------------- */
+
+.profile-summary-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-primary-light),
+      var(--color-primary-dark)
+    );
+  border-radius: 21px;
+  box-shadow:
+    0 14px 32px rgba(17, 48, 40, 0.2);
+}
+
+.profile-summary-card__avatar {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  color: var(--color-primary-dark);
+  background:
+    linear-gradient(
+      145deg,
+      var(--color-gold-light),
+      var(--color-gold)
+    );
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.profile-summary-card__identity {
+  min-width: 0;
+}
+
+.profile-summary-card__identity p {
+  margin: 0 0 3px;
+  color: rgba(255, 255, 255, 0.61);
+  font-size: 0.61rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-summary-card__identity h2 {
+  overflow: hidden;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-summary-card__identity span {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-gold-light);
+  font-size: 0.64rem;
+}
+
+.profile-summary-card__button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+  cursor: pointer;
+  place-items: center;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.profile-summary-card__button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* -----------------------------
+   3. General Sections
+----------------------------- */
+
+.more-section {
+  margin-top: 28px;
+}
+
+/* -----------------------------
+   4. Debit Card Preview
+----------------------------- */
+
+.debit-card-preview {
+  position: relative;
+  min-height: 206px;
+  padding: 20px;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      145deg,
+      #1f5245,
+      #102d25
+    );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  box-shadow:
+    0 16px 34px rgba(17, 48, 40, 0.21);
+}
+
+.debit-card-preview::before {
+  position: absolute;
+  top: -80px;
+  right: -45px;
+  width: 190px;
+  height: 190px;
+  content: "";
+  background: rgba(196, 164, 100, 0.14);
+  border-radius: 50%;
+}
+
+.debit-card-preview::after {
+  position: absolute;
+  right: 35px;
+  bottom: -75px;
+  width: 150px;
+  height: 150px;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.debit-card-preview__top,
+.debit-card-preview__chip,
+.debit-card-preview__number,
+.debit-card-preview__bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.debit-card-preview__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.debit-card-preview__top p {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.84rem;
+}
+
+.debit-card-preview__top span {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.59rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.debit-card-preview__top > strong {
+  color: var(--color-gold-light);
+  font-size: 0.86rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.debit-card-preview__chip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 42px;
+  height: 31px;
+  margin-top: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      145deg,
+      #e8cf8b,
+      #b89042
+    );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 7px;
+}
+
+.debit-card-preview__chip span {
+  border-right: 1px solid rgba(85, 60, 13, 0.28);
+}
+
+.debit-card-preview__chip span:last-child {
+  border-right: 0;
+}
+
+.debit-card-preview__number {
+  margin: 20px 0 18px;
+  font-family: "Courier New", monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+}
+
+.debit-card-preview__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.debit-card-preview__bottom div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.debit-card-preview__bottom span {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.53rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.debit-card-preview__bottom strong {
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+}
+
+/* -----------------------------
+   5. Card Control Grid
+----------------------------- */
+
+.card-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.card-control-button {
+  display: flex;
+  min-height: 132px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+  color: var(--color-text);
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 7px 19px rgba(17, 48, 40, 0.05);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.card-control-button:hover {
+  border-color: rgba(42, 93, 80, 0.29);
+  box-shadow:
+    0 10px 24px rgba(17, 48, 40, 0.09);
+  transform: translateY(-2px);
+}
+
+.card-control-button__icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.09);
+  border-radius: 13px;
+  place-items: center;
+}
+
+.card-control-button strong {
+  font-size: 0.75rem;
+}
+
+.card-control-button small {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+
+.card-control-button--locked {
+  color: #8a3737;
+  background: #fff8f7;
+  border-color: rgba(169, 54, 54, 0.23);
+}
+
+.card-control-button--locked
+.card-control-button__icon {
+  color: #9f3e3e;
+  background: rgba(169, 54, 54, 0.09);
+}
+
+/* -----------------------------
+   6. Settings List
+----------------------------- */
+
+.settings-list {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 19px;
+  box-shadow:
+    0 8px 22px rgba(17, 48, 40, 0.05);
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 73px;
+  padding: 13px 15px;
+  color: var(--color-text);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--transition-fast);
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.settings-row:hover {
+  background: var(--color-surface-soft);
+}
+
+.settings-row__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  color: var(--color-primary);
+  background: rgba(42, 93, 80, 0.08);
+  border-radius: 12px;
+  place-items: center;
+}
+
+.settings-row__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.settings-row__content strong {
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-row__content small {
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-row__arrow {
+  color: #8d9792;
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* -----------------------------
+   7. Toggle Switches
+----------------------------- */
+
+.settings-toggle {
+  position: relative;
+  display: inline-flex;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.settings-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.settings-toggle > span {
+  position: absolute;
+  inset: 0;
+  background: #c8cfcc;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.settings-toggle > span::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  content: "";
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.18);
+  transition: transform var(--transition-fast);
+}
+
+.settings-toggle input:checked + span {
+  background: var(--color-primary);
+}
+
+.settings-toggle input:checked + span::after {
+  transform: translateX(18px);
+}
+
+.settings-toggle input:focus-visible + span {
+  box-shadow:
+    0 0 0 4px rgba(42, 93, 80, 0.14);
+}
+
+/* -----------------------------
+   8. Financial Tools
+----------------------------- */
+
+.financial-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.financial-tool-card {
+  display: flex;
+  min-height: 126px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+  color: var(--color-text);
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 17px;
+  box-shadow:
+    0 7px 19px rgba(17, 48, 40, 0.05);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.financial-tool-card:hover {
+  border-color: rgba(42, 93, 80, 0.29);
+  box-shadow:
+    0 10px 24px rgba(17, 48, 40, 0.09);
+  transform: translateY(-2px);
+}
+
+.financial-tool-card > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  color: #7f6736;
+  background: rgba(196, 164, 100, 0.15);
+  border-radius: 13px;
+  place-items: center;
+}
+
+.financial-tool-card strong {
+  font-size: 0.76rem;
+}
+
+.financial-tool-card small {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.62rem;
+}
+
+/* -----------------------------
+   9. Sign-Out Button
+----------------------------- */
+
+.sign-out-button {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: #9c3d3d;
+  background: #fff9f8;
+  border: 1px solid rgba(169, 54, 54, 0.22);
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 740;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.sign-out-button:hover {
+  background: #fff3f1;
+  border-color: rgba(169, 54, 54, 0.36);
+  transform: translateY(-1px);
+}
+
+/* -----------------------------
+   10. Footer
+----------------------------- */
+
+.more-footer {
+  padding: 24px 8px 4px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.more-footer p {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.72rem;
+}
+
+.more-footer div {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.57rem;
+}
+
+.more-footer small {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.55rem;
+}
+
+/* -----------------------------
+   11. Settings Modal
+----------------------------- */
+
+.settings-modal,
+.sign-out-modal {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    visibility var(--transition-standard),
+    opacity var(--transition-standard);
+}
+
+.settings-modal[aria-hidden="false"],
+.sign-out-modal[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.settings-modal__backdrop,
+.sign-out-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 19, 15, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.settings-modal__dialog {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, var(--page-width));
+  max-height: 86vh;
+  margin: 0 auto;
+  padding:
+    18px
+    18px
+    max(26px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--color-background);
+  border-radius: 27px 27px 0 0;
+  box-shadow:
+    0 -24px 50px rgba(0, 0, 0, 0.28);
+  transform: translateY(100%);
+  transition: transform 280ms ease;
+}
+
+.settings-modal[aria-hidden="false"]
+.settings-modal__dialog {
+  transform: translateY(0);
+}
+
+.settings-modal__handle {
+  width: 42px;
+  height: 4px;
+  margin: -3px auto 17px;
+  background: #c6cdca;
+  border-radius: var(--radius-pill);
+}
+
+.settings-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.settings-modal__header p {
+  margin: 0 0 3px;
+  color: var(--color-gold);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.settings-modal__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.settings-modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* -----------------------------
+   12. Modal Content Elements
+----------------------------- */
+
+.settings-detail-card {
+  padding: 17px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 18px;
+  box-shadow:
+    0 7px 20px rgba(17, 48, 40, 0.05);
+}
+
+.settings-detail-card h3 {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.settings-detail-card p {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.settings-detail-list {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 18px;
+}
+
+.settings-detail-list div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 15px;
+}
+
+.settings-detail-list div + div {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.settings-detail-list dt {
+  color: var(--color-text-muted);
+  font-size: 0.67rem;
+}
+
+.settings-detail-list dd {
+  margin: 0;
+  font-size: 0.69rem;
+  font-weight: 710;
+  text-align: right;
+}
+
+.settings-modal-action {
+  width: 100%;
+}
+
+.settings-modal-note {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  color: var(--color-text-muted);
+  background: rgba(196, 164, 100, 0.09);
+  border: 1px solid rgba(196, 164, 100, 0.18);
+  border-radius: 15px;
+}
+
+.settings-modal-note > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  color: #806735;
+  background: rgba(196, 164, 100, 0.15);
+  border-radius: 10px;
+  place-items: center;
+}
+
+.settings-modal-note p {
+  margin: 0;
+  font-size: 0.65rem;
+}
+
+/* -----------------------------
+   13. Sign-Out Modal
+----------------------------- */
+
+.sign-out-modal__dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 34px), 380px);
+  padding: 26px 21px 21px;
+  background: var(--color-surface);
+  border-radius: 23px;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transform:
+    translate(-50%, -46%)
+    scale(0.96);
+  transition: transform 240ms ease;
+}
+
+.sign-out-modal[aria-hidden="false"]
+.sign-out-modal__dialog {
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+.sign-out-modal__icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  color: #9d3d3d;
+  background: rgba(169, 54, 54, 0.09);
+  border-radius: 19px;
+  place-items: center;
+}
+
+.sign-out-modal h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+}
+
+.sign-out-modal p {
+  margin: 8px auto 19px;
+  color: var(--color-text-muted);
+  font-size: 0.71rem;
+  line-height: 1.45;
+}
+
+.sign-out-modal__actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sign-out-modal__actions .button {
+  width: 100%;
+}
+
+.sign-out-confirm-button {
+  color: #ffffff;
+  background: #a63f3f;
+  border: 1px solid #a63f3f;
+}
+
+.sign-out-confirm-button:hover {
+  background: #8e3333;
+  border-color: #8e3333;
+}
+
+/* -----------------------------
+   14. Focus States
+----------------------------- */
+
+.profile-summary-card__button:focus-visible,
+.card-control-button:focus-visible,
+.settings-row:focus-visible,
+.financial-tool-card:focus-visible,
+.sign-out-button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid rgba(196, 164, 100, 0.48);
+  outline-offset: 3px;
+}
+
+/* -----------------------------
+   15. Small Mobile Screens
+----------------------------- */
+
+@media (max-width: 370px) {
+  .more-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .profile-summary-card {
+    grid-template-columns: 50px minmax(0, 1fr) 38px;
+    padding: 15px;
+  }
+
+  .profile-summary-card__avatar {
+    width: 49px;
+    height: 49px;
+  }
+
+  .debit-card-preview {
+    min-height: 195px;
+    padding: 17px;
+  }
+
+  .card-control-grid,
+  .financial-tools-grid {
+    gap: 7px;
+  }
+
+  .card-control-button,
+  .financial-tool-card {
+    padding: 13px;
+  }
+
+  .settings-row {
+    grid-template-columns: 37px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .settings-row__icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .sign-out-modal__actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -----------------------------
+   16. Desktop Phone Preview
+----------------------------- */
+
+@media (min-width: 700px) {
+  .more-page {
+    min-height: 100%;
+  }
+
+  .settings-modal,
+  .sign-out-modal {
+    position: absolute;
+  }
+
+  .settings-modal__dialog {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   More Page Dynamic Modal Support
+   ========================================================= */
+
+.settings-modal__content .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-modal__content .form-group label {
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 720;
+}
+
+.settings-modal__content .settings-row {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: 15px;
+}
+
+.settings-modal__content
+.settings-row
++ .settings-row {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.settings-modal-toggle-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.settings-modal-toggle-row
+.settings-row__content small {
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.settings-modal__content
+.select-wrapper
+> span {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.settings-detail-card strong {
+  color: var(--color-primary);
+}
+
+.settings-modal__content
+.button--secondary {
+  width: 100%;
+}

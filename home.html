@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Ouachita Financial mobile banking account overview."
+  >
+
+  <title>Account Overview | Ouachita Financial</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-body">
+  <div class="app-shell dashboard-shell">
+
+    <main class="dashboard-page">
+
+      <!-- Top header -->
+      <header class="dashboard-header">
+        <div class="dashboard-header__identity">
+          <p class="dashboard-header__eyebrow">
+            Good afternoon
+          </p>
+
+          <h1 id="customer-greeting">
+            Darran
+          </h1>
+
+          <p class="dashboard-header__login">
+            Last login today at 9:14 AM
+          </p>
+        </div>
+
+        <div class="dashboard-header__actions">
+          <button
+            class="icon-button"
+            id="notification-button"
+            type="button"
+            aria-label="View notifications"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+
+            <span
+              class="notification-indicator"
+              aria-hidden="true"
+            ></span>
+          </button>
+
+          <button
+            class="profile-button"
+            id="profile-button"
+            type="button"
+            aria-label="Open profile"
+          >
+            <span aria-hidden="true">DT</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main scrolling content -->
+      <div class="dashboard-content">
+
+        <!-- Total balance -->
+        <section
+          class="balance-card"
+          aria-labelledby="balance-heading"
+        >
+          <div class="balance-card__decoration" aria-hidden="true">
+            <span class="balance-card__circle balance-card__circle--one"></span>
+            <span class="balance-card__circle balance-card__circle--two"></span>
+          </div>
+
+          <div class="balance-card__header">
+            <div>
+              <p id="balance-heading">
+                Total available balance
+              </p>
+
+              <p class="balance-card__accounts">
+                Across 2 deposit accounts
+              </p>
+            </div>
+
+            <button
+              class="balance-visibility-button"
+              id="balance-visibility-button"
+              type="button"
+              aria-label="Hide account balances"
+              aria-pressed="false"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="21"
+                height="21"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <p
+            class="balance-card__amount"
+            data-balance="$6,966.27"
+          >
+            <strong data-total-balance>$6,966.27</strong>
+          </p>
+
+          <div class="balance-card__footer">
+            <span>Available now</span>
+
+            <button
+              class="balance-details-link"
+              type="button"
+            >
+              View details
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Quick actions -->
+        <section
+          class="dashboard-section quick-actions-section"
+          aria-labelledby="quick-actions-heading"
+        >
+          <div class="section-heading">
+            <h2 id="quick-actions-heading">
+              Quick actions
+            </h2>
+          </div>
+
+          <div class="quick-actions">
+            <button
+              class="quick-action"
+              type="button"
+              data-action="transfer"
+            >
+              <span class="quick-action__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h12"></path>
+                  <path d="m15 3 4 4-4 4"></path>
+                  <path d="M17 17H5"></path>
+                  <path d="m9 13-4 4 4 4"></path>
+                </svg>
+              </span>
+
+              <span>Transfer</span>
+            </button>
+
+            <button
+              class="quick-action"
+              type="button"
+              data-action="pay-bills"
+            >
+              <span class="quick-action__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M9 8h6"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h3"></path>
+                </svg>
+              </span>
+
+              <span>Pay bills</span>
+            </button>
+
+            <button
+              class="quick-action"
+              type="button"
+              data-action="deposit"
+            >
+              <span class="quick-action__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M7 9h5"></path>
+                  <path d="M7 13h3"></path>
+                  <circle cx="17" cy="13" r="2"></circle>
+                </svg>
+              </span>
+
+              <span>Deposit</span>
+            </button>
+
+            <button
+              class="quick-action"
+              type="button"
+              data-action="statements"
+            >
+              <span class="quick-action__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 2h9l4 4v16H6Z"></path>
+                  <path d="M14 2v5h5"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h6"></path>
+                </svg>
+              </span>
+
+              <span>Statements</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Accounts -->
+        <section
+          class="dashboard-section accounts-section"
+          aria-labelledby="accounts-heading"
+        >
+          <div class="section-heading">
+            <h2 id="accounts-heading">
+              Accounts
+            </h2>
+
+            <button
+              class="section-link"
+              type="button"
+            >
+              View all
+            </button>
+          </div>
+
+          <div class="account-list">
+
+            <!-- Checking -->
+            <article
+              class="account-card"
+              tabindex="0"
+              role="button"
+              aria-label="Open LifeGreen Checking account"
+              data-account="checking"
+            >
+              <div class="account-card__top">
+                <div class="account-card__identity">
+                  <span
+                    class="account-card__icon"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="6" width="18" height="13" rx="2"></rect>
+                      <path d="M3 10h18"></path>
+                    </svg>
+                  </span>
+
+                  <div>
+                    <h3>LifeGreen Checking</h3>
+                    <p>Account ending in 4821</p>
+                  </div>
+                </div>
+
+                <span
+                  class="account-card__arrow"
+                  aria-hidden="true"
+                >
+                  ›
+                </span>
+              </div>
+
+              <div class="account-card__balance">
+                <p>Available balance</p>
+
+  <strong data-account-balance="checking">$2,846.27</strong>
+              </div>
+
+              <div class="account-card__details">
+                <span>Current balance</span>
+                <span data-balance="$2,913.64">
+                  $2,913.64
+                </span>
+              </div>
+            </article>
+
+            <!-- Savings -->
+            <article
+              class="account-card"
+              tabindex="0"
+              role="button"
+              aria-label="Open Reserve Savings account"
+              data-account="savings"
+            >
+              <div class="account-card__top">
+                <div class="account-card__identity">
+                  <span
+                    class="account-card__icon"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 10h16"></path>
+                      <path d="M5 10V8l7-4 7 4v2"></path>
+                      <path d="M7 10v7"></path>
+                      <path d="M12 10v7"></path>
+                      <path d="M17 10v7"></path>
+                      <path d="M4 20h16"></path>
+                    </svg>
+                  </span>
+
+                  <div>
+                    <h3>Reserve Savings</h3>
+                    <p>Account ending in 1753</p>
+                  </div>
+                </div>
+
+                <span
+                  class="account-card__arrow"
+                  aria-hidden="true"
+                >
+                  ›
+                </span>
+              </div>
+
+              <div class="account-card__balance">
+                <p>Available balance</p>
+
+<strong data-account-balance="savings">$4,120.00</strong>
+              </div>
+
+              <div class="account-card__details">
+                <span>Interest earned this year</span>
+                <span data-balance="$18.42">
+                  $18.42
+                </span>
+              </div>
+            </article>
+
+            <!-- Credit card -->
+            <article
+              class="account-card account-card--credit"
+              tabindex="0"
+              role="button"
+              aria-label="Open Cash Rewards Visa account"
+              data-account="credit"
+            >
+              <div class="account-card__top">
+                <div class="account-card__identity">
+                  <span
+                    class="account-card__icon"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                      <path d="M3 9h18"></path>
+                      <path d="M7 15h3"></path>
+                    </svg>
+                  </span>
+
+                  <div>
+                    <h3>Cash Rewards Visa</h3>
+                    <p>Card ending in 9931</p>
+                  </div>
+                </div>
+
+                <span
+                  class="account-card__arrow"
+                  aria-hidden="true"
+                >
+                  ›
+                </span>
+              </div>
+
+              <div class="account-card__balance">
+                <p>Current balance</p>
+
+                <strong data-account-balance="credit">$1,495.92</strong>
+              </div>
+
+              <div class="account-card__details">
+                <span>Payment due August 16</span>
+                <span>Minimum $45.00</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent activity -->
+        <section
+          class="dashboard-section activity-section"
+          aria-labelledby="activity-heading"
+        >
+          <div class="section-heading">
+            <h2 id="activity-heading">
+              Recent activity
+            </h2>
+
+            <button
+              class="section-link"
+              type="button"
+            >
+              View all
+            </button>
+          </div>
+
+          <div class="transaction-list">
+
+            <article class="transaction-row">
+              <span
+                class="transaction-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 9h16l-1 11H5Z"></path>
+                  <path d="M7 9a5 5 0 0 1 10 0"></path>
+                </svg>
+              </span>
+
+              <div class="transaction-row__details">
+                <h3>Walmart Market</h3>
+                <p>Today · Groceries</p>
+              </div>
+
+              <strong class="transaction-row__amount">
+                −$42.17
+              </strong>
+            </article>
+
+            <article class="transaction-row">
+              <span
+                class="transaction-row__icon transaction-row__icon--income"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v14"></path>
+                  <path d="m7 12 5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
+                </svg>
+              </span>
+
+              <div class="transaction-row__details">
+                <h3>Payroll Deposit</h3>
+                <p>Yesterday · Direct deposit</p>
+              </div>
+
+              <strong
+                class="transaction-row__amount transaction-row__amount--income"
+              >
+                +$850.00
+              </strong>
+            </article>
+
+            <article class="transaction-row">
+              <span
+                class="transaction-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M13 2 5 14h6l-1 8 8-12h-6Z"></path>
+                </svg>
+              </span>
+
+              <div class="transaction-row__details">
+                <h3>Entergy Utility</h3>
+                <p>July 13 · Utilities</p>
+              </div>
+
+              <strong class="transaction-row__amount">
+                −$118.43
+              </strong>
+            </article>
+
+            <article class="transaction-row">
+              <span
+                class="transaction-row__icon"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 8h10v7a5 5 0 0 1-10 0Z"></path>
+                  <path d="M17 10h1a3 3 0 0 1 0 6h-1"></path>
+                  <path d="M6 21h12"></path>
+                  <path d="M9 3c0 1 1 1 1 2"></path>
+                  <path d="M13 3c0 1 1 1 1 2"></path>
+                </svg>
+              </span>
+
+              <div class="transaction-row__details">
+                <h3>River City Coffee</h3>
+                <p>July 12 · Dining</p>
+              </div>
+
+              <strong class="transaction-row__amount">
+                −$6.28
+              </strong>
+            </article>
+          </div>
+        </section>
+
+        <!-- Spending insight -->
+        <section
+          class="spending-card"
+          aria-labelledby="spending-heading"
+        >
+          <div class="spending-card__header">
+            <div>
+              <p class="spending-card__eyebrow">
+                Monthly snapshot
+              </p>
+
+              <h2 id="spending-heading">
+                July spending
+              </h2>
+            </div>
+
+            <span class="spending-card__amount">
+              $1,284
+            </span>
+          </div>
+
+          <div
+            class="spending-progress"
+            aria-label="64 percent of monthly spending plan used"
+          >
+            <span style="width: 64%;"></span>
+          </div>
+
+          <div class="spending-card__footer">
+            <span>$716 remaining</span>
+            <button type="button">
+              View insights
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom navigation -->
+      <nav
+        class="bottom-navigation"
+        aria-label="Primary navigation"
+      >
+        <a
+          class="bottom-navigation__item bottom-navigation__item--active"
+          href="home.html"
+          aria-current="page"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v10h14V10"></path>
+            <path d="M9 20v-6h6v6"></path>
+          </svg>
+
+          <span>Home</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="accounts.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 10h18"></path>
+          </svg>
+
+          <span>Accounts</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="move-money.html"
+        >
+          <span class="bottom-navigation__primary-icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h12"></path>
+              <path d="m15 3 4 4-4 4"></path>
+              <path d="M17 17H5"></path>
+              <path d="m9 13-4 4 4 4"></path>
+            </svg>
+          </span>
+
+          <span>Move Money</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="deposit.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M7 9h5"></path>
+            <path d="M7 13h3"></path>
+            <circle cx="17" cy="13" r="2"></circle>
+          </svg>
+
+          <span>Deposit</span>
+        </a>
+
+        <a
+          class="bottom-navigation__item"
+          href="more.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="5" cy="12" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="19" cy="12" r="1"></circle>
+          </svg>
+
+          <span>More</span>
+        </a>
+      </nav>
+
+      <!-- Notification panel -->
+      <aside
+        class="dashboard-panel"
+        id="notification-panel"
+        aria-labelledby="notification-panel-heading"
+        aria-hidden="true"
+      >
+        <div class="dashboard-panel__backdrop"></div>
+
+        <div class="dashboard-panel__content">
+          <div class="dashboard-panel__header">
+            <div>
+              <p>Ouachita Financial</p>
+              <h2 id="notification-panel-heading">
+                Notifications
+              </h2>
+            </div>
+
+            <button
+              class="panel-close-button"
+              type="button"
+              aria-label="Close notifications"
+            >
+              ×
+            </button>
+          </div>
+
+          <article class="notification-card">
+            <span
+              class="notification-card__icon"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+
+            <div>
+              <h3>Deposit received</h3>
+              <p>
+                Your payroll deposit of $850.00 is now available.
+              </p>
+              <time datetime="2026-07-14T08:42">
+                Yesterday at 8:42 AM
+              </time>
+            </div>
+          </article>
+
+          <article class="notification-card">
+            <span
+              class="notification-card__icon"
+              aria-hidden="true"
+            >
+              $
+            </span>
+
+            <div>
+              <h3>Upcoming payment</h3>
+              <p>
+                Your Cash Rewards Visa payment is due August 16.
+              </p>
+              <time datetime="2026-07-13T16:20">
+                July 13 at 4:20 PM
+              </time>
+            </div>
+          </article>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+<script src="bank-data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
